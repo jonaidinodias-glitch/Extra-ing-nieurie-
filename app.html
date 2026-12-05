@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1A2A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EXTRA">
+
+<meta name="author" content="Saïd OUFQIR">
+<title>EXTRA Field OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* EXTRA Field OS — application terrain · conçu et développé par Saïd OUFQIR */
+:root{--ink:#0B1A2A;--gold:#B8952C;--gold2:#E3CB86;--bg:#0E1824;--panel:#152232;--panel2:#1B2B3F;--line:#243447;--text:#E6EDF5;--muted:#8DA0B3;--green:#3FB27F;--red:#E06C6C;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:'Archivo',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.45;min-height:100vh}
+button,input,textarea,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.shell{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+.side{background:var(--ink);border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.logo{font-weight:800;font-size:20px;letter-spacing:2px;padding:4px 10px 4px}.logo span{color:var(--gold)}.logo small{display:block;font-size:10px;letter-spacing:1.5px;color:var(--muted);font-weight:600;margin-top:2px}
+.side nav{margin-top:18px;display:flex;flex-direction:column;gap:2px}
+.side nav button{text-align:left;background:0;border:0;color:var(--muted);padding:11px 12px;font-weight:600;cursor:pointer;border-radius:6px;display:flex;gap:10px;align-items:center;min-height:44px}
+.side nav button:hover{color:var(--text)}.side nav button.on{background:var(--panel);color:var(--text);box-shadow:inset 3px 0 0 var(--gold)}
+.side .foot{margin-top:auto;padding:12px 10px;font-size:11px;color:var(--muted)}
+.main{padding:22px clamp(14px,3vw,32px) 60px;max-width:1300px;width:100%}
+h1{font-size:24px;font-weight:700}h2{font-size:16px;margin-bottom:10px}h3{font-size:13px;color:var(--gold2);font-weight:700;margin-bottom:8px;letter-spacing:.2px}
+.sub{color:var(--muted);font-size:14px;margin:2px 0 18px}
+.vh{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-end;margin-bottom:6px}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:8px}
+.kpi{font-family:var(--mono);font-size:26px;font-weight:600;color:var(--gold)}.kl{color:var(--muted);font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:9px 14px;font-weight:600;cursor:pointer;border-radius:6px;min-height:42px;text-decoration:none}
+.btn:hover{border-color:var(--muted)}.btn.g{background:var(--gold);color:var(--ink);border-color:var(--gold)}.btn.d{color:var(--red)}.btn.s{min-height:34px;padding:5px 10px;font-size:13px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 15px;border:1px solid var(--line);background:var(--panel);margin-bottom:6px;cursor:pointer;border-radius:6px}
+.row:hover{border-color:var(--gold)}.row small{color:var(--muted);display:block}
+label{display:block;font-size:12px;color:var(--muted);font-weight:600}
+input,textarea,select{width:100%;background:var(--bg);border:1px solid var(--line);padding:10px 12px;margin-top:4px;font-size:16px;border-radius:6px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold);outline-offset:0}
+input[type=checkbox]{width:auto;accent-color:var(--gold)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);white-space:nowrap}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin:8px 0 16px}.tabs button{background:0;border:0;border-bottom:3px solid transparent;padding:10px 14px;color:var(--muted);font-weight:600;cursor:pointer;white-space:nowrap}.tabs button.on{color:var(--text);border-bottom-color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:12px;color:var(--muted);padding:6px;border-bottom:1px solid var(--line)}td{padding:5px 6px;border-bottom:1px solid #1F2E41}td input{margin:0;padding:7px 8px;font-size:14px}.num{text-align:right;font-family:var(--mono);white-space:nowrap}
+.opt{border:1px solid var(--line);border-radius:8px;padding:14px;background:var(--panel);position:relative}.opt.reco{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.opt.choix{border-color:var(--green);box-shadow:0 0 0 2px var(--green)}
+.opt .price{font-family:var(--mono);font-size:24px;font-weight:600;color:var(--gold)}.badge{position:absolute;top:-10px;right:12px;background:var(--gold);color:var(--ink);font-size:11px;font-weight:800;padding:2px 8px;border-radius:4px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.ph{background:var(--panel2);border:1px solid var(--line);border-radius:6px;overflow:hidden}.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.ph div{padding:6px 8px;font-size:12px}
+.kan{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);gap:10px;overflow-x:auto;padding-bottom:8px}.col{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:120px}.col h3{display:flex;justify-content:space-between}.mini{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:9px;margin-top:8px;cursor:pointer;font-size:13px}.mini:hover{border-color:var(--gold)}
+.note{color:var(--muted);font-size:13px}.ex{background:#2B2410;border:1px solid #6B5419;color:#E8D394;border-radius:6px;padding:8px 12px;font-size:13px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--ink);padding:10px 16px;font-weight:700;border-radius:8px;display:none;z-index:60}
+.qrbox{background:#fff;padding:14px;display:inline-block;border-radius:8px}.qrbox img,.qrbox canvas{display:block}
+.mbar{display:none}
+#print{display:none}
+@media(max-width:860px){.shell{grid-template-columns:1fr}.side{display:none}.mbar{display:flex;position:sticky;top:0;z-index:30;background:var(--ink);border-bottom:1px solid var(--line);overflow-x:auto;padding:max(6px,env(safe-area-inset-top)) 6px 6px;gap:4px}.mbar button{background:0;border:0;color:var(--muted);padding:9px 11px;font-weight:600;white-space:nowrap;border-radius:6px}.mbar button.on{background:var(--panel);color:var(--text)}.g2,.g3,.g4{grid-template-columns:1fr}}
+@media print{body{background:#fff;color:#000}.shell,.mbar,#toast{display:none!important}#print{display:block!important;padding:0;font-size:12pt}@page{size:A4;margin:14mm}}
+.pr h1{font-size:20pt;color:#0B1A2A}.pr .hd{display:flex;justify-content:space-between;border-bottom:3px solid #B8952C;padding-bottom:8px;margin-bottom:14px}.pr table{border-collapse:collapse;width:100%;margin:8px 0}.pr th{background:#0B1A2A;color:#fff;padding:5px 7px;text-align:left;font-size:10pt}.pr td{border-bottom:1px solid #ccc;padding:5px 7px;font-size:10pt}.pr .num{text-align:right}.pr h2{font-size:13pt;margin:14px 0 6px;color:#0B1A2A}.pr .ft{margin-top:20px;font-size:9pt;color:#555;border-top:1px solid #ccc;padding-top:6px}.pr img{width:31%;margin:1%;display:inline-block;vertical-align:top}
+/* portail client */
+.portal{max-width:720px;margin:0 auto;padding:20px 16px 50px}.portal .top{background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+</style>
+</head>
+<body>
+<div class="mbar" id="mbar"></div>
+<div class="shell" id="shell">
+ <aside class="side"><div class="logo">EXTR<span>A</span><small>FIELD OS</small></div><nav id="nav"></nav><div class="foot">Propriété EXTRA · usage réservé<br>Conçu et développé par Saïd OUFQIR</div></aside>
+ <main class="main" id="main"></main>
+</div>
+<div id="print"></div>
+<div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+'use strict';
+/* ==== EXTRA Field OS — conçu et développé par Saïd OUFQIR ==== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const fd=s=>{if(!s)return '—';const [y,m,d]=s.slice(0,10).split('-');return `${d}/${m}/${y}`};
+const eur=n=>(Math.round((+n||0)*100)/100).toLocaleString('fr-FR',{minimumFractionDigits:0,maximumFractionDigits:2})+' €';
+const uid=()=>Math.random().toString(36).slice(2,10);
+const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2200)};
+const STATUTS=['Prospect','Visite planifiée','Visite faite','Devis envoyé','Signé','En cours','Terminé','Perdu'];
+const TYPES=['Particulier','Pro','Collectivité'];
+const PACKS=['Thermique','Confort / VMC','Clim / pellet','SDB adaptée','Accessibilité PMR','Menuiseries'];
+const LSK='extra_field_os_v1';
+
+/* ---- données d'exemple ---- */
+function sample(){const L=(lib,q,u,pu)=>({lib,q,u,pu});
+ const dupont={id:uid(),ref:'DUPONT-2026-0847',nom:'Dupont',prenom:'Marie',type:'Particulier',adr:'12 rue des Lilas',ville:'Lille',tel:'06 12 34 56 78',mail:'',cad:'',statut:'Devis envoyé',visite:today(),demande:'Rénovation cuisine + SDB. Budget cible 15–20 k€. Souhaite les aides + 2 scénarios (standard / confort thermique + clim).',budget:'15 000 – 20 000 €',zones:'A cuisine · B SDB · C accès',notes:'Photos et plan annoté sur tablette.',packs:['Thermique','Confort / VMC'],photos:[],created:today(),
+  devis:{tva:10,reco:'B',choix:'',opts:[
+   {k:'A',nom:'Standard',desc:'Cuisine + SDB, sans pack thermique',lines:[L('Dépose et évacuation cuisine + SDB',1,'ens',1400),L('Plomberie cuisine + SDB',1,'ens',3200),L('Électricité mise aux normes pièces',1,'ens',2100),L('Faïence et carrelage',22,'m²',95),L('Peinture et finitions',1,'ens',3610)]},
+   {k:'B',nom:'Confort + thermique',desc:'Pack rénovation · isolation ciblée · VMC',lines:[L('Option A complète',1,'ens',12400),L('Isolation ciblée murs froids',18,'m²',110),L('VMC hygro B',1,'u',1300),L('Coordination et réception',1,'ens',1120)]},
+   {k:'C',nom:'+ Clim / pellet',desc:'B + étude et pose clim / appoint',lines:[L('Option B complète',1,'ens',16800),L('Climatisation réversible bi-split',1,'u',3600),L('Étude et mise en service',1,'ens',800)]}]}};
+ const mk=(nom,type,ville,statut,base)=>({id:uid(),ref:(nom.split(' ')[0].toUpperCase()+'-2026-'+String(Math.floor(1000+Math.random()*8999))),nom,prenom:'',type,adr:'',ville,tel:'',mail:'',cad:'',statut,visite:'',demande:'',budget:'',zones:'',notes:'',packs:[],photos:[],created:today(),devis:{tva:10,reco:'A',choix:statut==='Signé'?'A':'',opts:['A','B','C'].map((k,i)=>({k,nom:['Base','Intermédiaire','Complète'][i],desc:'',lines:[L('Mission',1,'ens',base*(1+i*.35))]}))}});
+ return {clients:[dupont,mk('Martin SARL','Pro','Roubaix','Signé',8500),mk('Mairie de Wattrelos','Collectivité','Wattrelos','Visite planifiée',14000),mk('Leroy Paul','Particulier','Tourcoing','Prospect',2500)],
+  arts:[['Électricité','Volt Nord'],['Plomberie','Aqua Pro 59'],['Chaudière / pellet','Thermo HdF'],['Clim','Clim+ Nord'],['Plâtrerie','Plâtre & Co'],['Carrelage','Carrelages Flandres'],['Peinture','Peinture Exacte'],['Sols souples','Sol Design 59'],['Couverture','Toit Secure']].map(([metier,nom])=>({id:uid(),metier,nom,tel:'',mail:'',ville:'',note:''})),
+  cfg:{nom:'EXTRA',mail:'',tel:'06 49 88 61 05',site:''},demo:true,view:'home',cur:null}}
+let S;try{S=JSON.parse(localStorage.getItem(LSK)||'null')}catch(e){}if(!S||!S.clients)S=sample();
+const save=()=>{try{localStorage.setItem(LSK,JSON.stringify(S));return true}catch(e){toast('Mémoire pleine : supprimez des photos ou faites une sauvegarde');return false}};
+const C=()=>S.clients.find(c=>c.id===S.cur);
+const optHT=o=>o.lines.reduce((s,l)=>s+(+l.q||0)*(+l.pu||0),0);
+const ttc=(ht,tva)=>ht*(1+(+tva||0)/100);
+const signedStat=s=>['Signé','En cours','Terminé'].includes(s);
+const valeur=c=>{const o=c.devis.opts.find(x=>x.k===(c.devis.choix||c.devis.reco))||c.devis.opts[0];return o?optHT(o):0};
+
+/* ---- navigation ---- */
+const VIEWS=[['home','⌂ Accueil'],['clients','👥 Clients'],['dossier','📁 Dossier'],['visite','📷 Visite terrain'],['devis','💶 Devis'],['arts','🔧 Artisans'],['plu','🗺 PLU / Cadastre'],['qr','▣ Portail QR'],['affaires','📈 Affaires'],['set','⚙ Réglages']];
+function go(v){S.view=v;save();render();scrollTo(0,0)}
+function render(){const nb=VIEWS.map(([k,n])=>`<button data-v="${k}" class="${S.view===k?'on':''}">${n}</button>`).join('');$('nav').innerHTML=nb;$('mbar').innerHTML=nb;
+ const f={home:vHome,clients:vClients,dossier:vDossier,visite:vVisite,devis:vDevis,arts:vArts,plu:vPlu,qr:vQr,affaires:vAff,set:vSet}[S.view]||vHome;
+ $('main').innerHTML=(S.demo?`<div class="ex"><span>Données d'exemple : remplacez-les par vos dossiers.</span><button class="btn s" data-a="clearDemo">Vider l'exemple</button></div>`:'')+f();
+ if(S.view==='qr')drawQr()}
+function needClient(){return `<div class="card"><p>Aucun dossier ouvert.</p><div class="tools" style="margin-top:10px"><button class="btn g" data-v="clients">Choisir un client</button><button class="btn" data-a="newClient">+ Nouveau dossier</button></div></div>`}
+
+/* ---- accueil ---- */
+function vHome(){const A=S.clients,act=A.filter(c=>!['Terminé','Perdu'].includes(c.statut)),sig=A.filter(c=>signedStat(c.statut)),att=A.filter(c=>c.statut==='Devis envoyé');
+ const ca=sig.reduce((s,c)=>s+valeur(c),0),pipe=att.reduce((s,c)=>s+valeur(c),0),dec=A.filter(c=>signedStat(c.statut)||c.statut==='Perdu').length,tx=dec?Math.round(sig.length/dec*100):0;
+ const vis=A.filter(c=>c.visite&&c.visite>=today()&&['Prospect','Visite planifiée'].includes(c.statut)).sort((a,b)=>a.visite.localeCompare(b.visite));
+ return `<div class="vh"><div><h1>Field OS</h1><p class="sub">Terrain · Devis · QR · PLU : une seule application</p></div><div class="tools"><button class="btn g" data-a="newClient">+ Nouveau dossier</button></div></div>
+ <div class="grid g4"><div class="card"><div class="kpi">${act.length}</div><div class="kl">dossiers actifs</div></div><div class="card"><div class="kpi">${eur(ca)}</div><div class="kl">signé HT</div></div><div class="card"><div class="kpi">${eur(pipe)}</div><div class="kl">devis en attente HT</div></div><div class="card"><div class="kpi">${tx} %</div><div class="kl">taux de transformation</div></div></div>
+ <div class="grid g3" style="margin-top:12px"><div class="card"><h3>Lancer une visite</h3><p class="note">Photos, zones, packs et notes sur site.</p><div class="tools" style="margin-top:10px"><button class="btn" data-v="visite">Ouvrir</button></div></div><div class="card"><h3>Interroger le PLU</h3><p class="note">Réponse indicative et liens officiels.</p><div class="tools" style="margin-top:10px"><button class="btn" data-v="plu">Ouvrir</button></div></div><div class="card"><h3>Ouvrir les devis</h3><p class="note">3 options A / B / C, PDF client.</p><div class="tools" style="margin-top:10px"><button class="btn" data-v="devis">Ouvrir</button></div></div></div>
+ <div class="grid g2" style="margin-top:12px"><div class="card"><h2>Prochaines visites</h2>${vis.length?vis.map(c=>`<div class="row" data-open="${c.id}"><div><b>${esc(c.nom)} ${esc(c.prenom)}</b><small>${esc(c.ville)}</small></div><span class="tag">${fd(c.visite)}</span></div>`).join(''):'<p class="note">Aucune visite planifiée.</p>'}</div>
+ <div class="card"><h2>Devis à relancer</h2>${att.length?att.map(c=>`<div class="row" data-open="${c.id}"><div><b>${esc(c.nom)} ${esc(c.prenom)}</b><small>${esc(c.ref)}</small></div><span class="num">${eur(valeur(c))}</span></div>`).join(''):'<p class="note">Aucun devis en attente.</p>'}</div></div>`}
+
+/* ---- clients ---- */
+let Q='';
+function vClients(){const q=Q.toLowerCase(),A=S.clients.filter(c=>!q||(c.nom+' '+c.prenom+' '+c.ville+' '+c.ref).toLowerCase().includes(q));
+ return `<div class="vh"><div><h1>Clients</h1><p class="sub">${S.clients.length} dossier(s)</p></div><button class="btn g" data-a="newClient">+ Nouveau dossier</button></div>
+ <input id="q" placeholder="Rechercher un nom, une ville, une référence…" value="${esc(Q)}" style="margin-bottom:12px">
+ ${A.map(c=>`<div class="row" data-open="${c.id}"><div><b>${esc(c.nom)} ${esc(c.prenom)}</b><small>${esc([c.adr,c.ville].filter(Boolean).join(', '))} · ${esc(c.ref)}</small></div><div class="tools"><span class="tag">${esc(c.type)}</span><span class="tag">${esc(c.statut)}</span></div></div>`).join('')||'<p class="note">Aucun résultat.</p>'}`}
+
+/* ---- dossier ---- */
+function vDossier(){const c=C();if(!c)return needClient();
+ const F=(k,l,t='text')=>`<label>${l}<input data-f="${k}" type="${t}" value="${esc(c[k])}"></label>`;
+ return `<div class="vh"><div><h1>${esc(c.nom)} ${esc(c.prenom)}</h1><p class="sub">${esc(c.ref)} · ${esc(c.type)} · ${esc(c.ville)}</p></div><div class="tools"><button class="btn" data-v="visite">📷 Visite</button><button class="btn" data-v="devis">💶 Devis</button><button class="btn" data-v="qr">▣ QR</button><button class="btn" data-a="rapport">📄 Rapport PDF</button></div></div>
+ <div class="grid g2"><div class="card"><h3>Identité</h3><div class="form">${F('nom','Nom')}${F('prenom','Prénom')}<label>Type<select data-f="type">${TYPES.map(t=>`<option ${c.type===t?'selected':''}>${t}</option>`).join('')}</select></label>${F('adr','Adresse')}${F('ville','Commune')}${F('tel','Téléphone','tel')}${F('mail','E-mail','email')}${F('cad','Réf. cadastrale')}</div></div>
+ <div class="card"><h3>Demande</h3><label>Description du besoin<textarea data-f="demande" rows="5">${esc(c.demande)}</textarea></label><div class="form" style="margin-top:10px">${F('budget','Budget annoncé')}<label>Statut<select data-f="statut">${STATUTS.map(t=>`<option ${c.statut===t?'selected':''}>${t}</option>`).join('')}</select></label>${F('visite','Date de visite','date')}</div></div></div>
+ <div class="tools" style="margin-top:14px"><button class="btn d" data-a="delClient">Supprimer le dossier</button></div>`}
+
+/* ---- visite terrain ---- */
+function vVisite(){const c=C();if(!c)return needClient();
+ return `<div class="vh"><div><h1>Visite terrain</h1><p class="sub">${esc(c.nom)} ${esc(c.prenom)} · ${esc([c.adr,c.ville].filter(Boolean).join(', '))}</p></div><button class="btn" data-a="rapport">📄 Rapport de visite PDF</button></div>
+ <div class="grid g2"><div class="card"><h3>1 · Résumé</h3><p>${esc(c.demande)||'<span class="note">Demande non renseignée (onglet Dossier).</span>'}</p><p class="note" style="margin-top:6px">Budget : ${esc(c.budget)||'—'}</p></div>
+ <div class="card"><h3>2 · Identité</h3><p>${esc(c.nom)} ${esc(c.prenom)}<br>${esc(c.adr)} ${esc(c.ville)}<br>${esc(c.tel)}</p></div></div>
+ <div class="card" style="margin-top:12px"><h3>3 · Photos et constats</h3><div class="tools" style="margin-bottom:10px"><label class="btn g" style="color:var(--ink)">＋ Prendre / ajouter des photos<input type="file" id="ph" accept="image/*" capture="environment" multiple style="display:none"></label><span class="note">Photos compressées et datées automatiquement.</span></div>
+ <div class="photos">${c.photos.map(p=>`<div class="ph"><img src="${p.data}" alt=""><div><input data-pl="${p.id}" value="${esc(p.leg)}" placeholder="Légende / constat" style="margin:0;padding:6px;font-size:13px"><span class="note">${fd(p.date)}</span> <button class="btn s d" data-a="delPh" data-id="${p.id}">✕</button></div></div>`).join('')||'<p class="note">Aucune photo.</p>'}</div></div>
+ <div class="grid g2" style="margin-top:12px"><div class="card"><h3>Zones et notes de visite</h3><label>Zones (repères du plan)<input data-f="zones" value="${esc(c.zones)}" placeholder="A cuisine · B SDB · C accès"></label><label style="margin-top:8px">Constats et notes<textarea data-f="notes" rows="6">${esc(c.notes)}</textarea></label></div>
+ <div class="card"><h3>5 · Packs à proposer</h3>${PACKS.map(p=>`<label style="display:flex;gap:8px;align-items:center;color:var(--text);font-size:15px;margin:8px 0"><input type="checkbox" data-pack="${esc(p)}" ${c.packs.includes(p)?'checked':''}> ${esc(p)}</label>`).join('')}
+ <h3 style="margin-top:14px">4 · Devis</h3><p class="note">${c.devis.opts.length} options · ${esc(c.devis.reco)} recommandée</p><div class="tools" style="margin-top:8px"><button class="btn" data-v="devis">Voir les devis</button><button class="btn" data-v="qr">▣ QR client</button></div></div></div>`}
+
+/* ---- devis ---- */
+function vDevis(){const c=C();if(!c)return needClient();const d=c.devis;
+ const cards=d.opts.map((o,i)=>{const ht=optHT(o);return `<div class="opt ${d.reco===o.k?'reco':''} ${d.choix===o.k?'choix':''}">${d.choix===o.k?'<span class="badge" style="background:var(--green)">RETENU</span>':d.reco===o.k?'<span class="badge">RECOMMANDÉ</span>':''}
+  <div class="tools" style="justify-content:space-between"><b>Option ${esc(o.k)}</b><span class="note">${o.lines.length} ligne(s)</span></div>
+  <input data-on="${i}" value="${esc(o.nom)}" style="font-weight:700"><input data-od="${i}" value="${esc(o.desc)}" placeholder="Description courte" style="font-size:14px">
+  <div class="price" style="margin-top:8px">${eur(ht)} <span class="note">HT</span></div><div class="note">${eur(ttc(ht,d.tva))} TTC</div>
+  <div class="tools" style="margin-top:10px"><button class="btn s" data-a="reco" data-k="${o.k}">★ Recommander</button><button class="btn s" data-a="choix" data-k="${o.k}">✓ Client a choisi</button></div></div>`}).join('');
+ const editors=d.opts.map((o,i)=>`<div class="card" style="margin-top:12px"><h3>Option ${esc(o.k)} · ${esc(o.nom)}</h3><div style="overflow-x:auto"><table><thead><tr><th style="min-width:220px">Désignation</th><th>Qté</th><th>Unité</th><th>PU HT</th><th class="num">Total HT</th><th></th></tr></thead><tbody>
+  ${o.lines.map((l,j)=>`<tr><td><input data-ln="${i}.${j}.lib" value="${esc(l.lib)}"></td><td><input data-ln="${i}.${j}.q" type="number" step="any" value="${l.q}" style="width:80px"></td><td><input data-ln="${i}.${j}.u" value="${esc(l.u)}" style="width:70px"></td><td><input data-ln="${i}.${j}.pu" type="number" step="any" value="${l.pu}" style="width:110px"></td><td class="num">${eur((+l.q||0)*(+l.pu||0))}</td><td><button class="btn s d" data-a="delLn" data-i="${i}" data-j="${j}">✕</button></td></tr>`).join('')}
+  </tbody></table></div><div class="tools" style="margin-top:8px"><button class="btn s" data-a="addLn" data-i="${i}">+ Ligne</button></div></div>`).join('');
+ return `<div class="vh"><div><h1>Devis</h1><p class="sub">${esc(c.nom)} ${esc(c.prenom)} · ${esc(c.ref)}</p></div><div class="tools"><label style="width:120px">TVA<select id="tva"><option value="20" ${d.tva==20?'selected':''}>20 %</option><option value="10" ${d.tva==10?'selected':''}>10 %</option><option value="5.5" ${d.tva==5.5?'selected':''}>5,5 %</option><option value="0" ${d.tva==0?'selected':''}>0 %</option></select></label><button class="btn g" data-a="pdfDevis">📄 Devis PDF</button></div></div>
+ <div class="grid g3">${cards}</div><p class="note" style="margin-top:8px">TVA réduite (10 % / 5,5 %) : à vérifier selon la nature des travaux et l'âge du logement.</p>${editors}`}
+
+/* ---- artisans ---- */
+function vArts(){return `<div class="vh"><div><h1>Artisans</h1><p class="sub">Carnet EXTRA · ${S.arts.length} entreprise(s)</p></div><button class="btn g" data-a="addArt">+ Artisan</button></div>
+ <div class="card" style="overflow-x:auto"><table><thead><tr><th>Métier</th><th>Entreprise</th><th>Téléphone</th><th>E-mail</th><th>Ville</th><th>Avis</th><th></th></tr></thead><tbody>${S.arts.map(a=>`<tr>${['metier','nom','tel','mail','ville','note'].map(k=>`<td><input data-art="${a.id}.${k}" value="${esc(a[k])}"></td>`).join('')}<td><button class="btn s d" data-a="delArt" data-id="${a.id}">✕</button></td></tr>`).join('')}</tbody></table></div>
+ <p class="note" style="margin-top:8px">Pensez à vérifier pour chaque entreprise : attestation décennale de l'année, activités couvertes, qualification RGE si des aides sont en jeu.</p>`}
+
+/* ---- PLU ---- */
+const RULES={cloture:['Clôture','Une clôture peut nécessiter une déclaration préalable selon la commune et la zone (PLU, secteur protégé). Vérifier la hauteur maximale et l\'aspect imposés par le règlement.'],
+ abri:['Abri de jardin','Selon l\'emprise au sol et la surface de plancher créées : aucune formalité, déclaration préalable ou permis. Vérifier aussi les reculs par rapport aux limites.'],
+ extension:['Extension','Déclaration préalable ou permis de construire selon la surface créée et la zone du PLU. Au-delà d\'un certain seuil, l\'architecte peut devenir obligatoire. Vérifier emprise, hauteur et prospects.'],
+ facade:['Façade / ravalement','Une modification d\'aspect extérieur demande en général une déclaration préalable. Ravalement : selon la commune et les secteurs protégés.'],
+ fenetre:['Menuiseries / fenêtres','Le remplacement à l\'identique est souvent libre ; un changement d\'aspect (couleur, matériau, dimensions) relève en général d\'une déclaration préalable.'],
+ piscine:['Piscine','Formalité selon la surface du bassin et la présence d\'un abri. Vérifier aussi les règles de recul du PLU.']};
+let PLU={q:'',t:'',r:''};
+function vPlu(){const addr=PLU.q||(C()?[C().adr,C().ville].filter(Boolean).join(' '):'');const R=RULES[PLU.t];
+ return `<div class="vh"><div><h1>PLU / Cadastre</h1><p class="sub">Adresse + type de travaux → réponse indicative et accès aux sources officielles</p></div></div>
+ <div class="card"><div class="form"><label>Adresse du projet<input id="pq" value="${esc(addr)}" placeholder="12 rue des Lilas, Lille"></label><label>Type de travaux<select id="pt"><option value="">Choisir…</option>${Object.entries(RULES).map(([k,v])=>`<option value="${k}" ${PLU.t===k?'selected':''}>${v[0]}</option>`).join('')}</select></label></div>
+ <div class="tools" style="margin-top:12px"><button class="btn g" data-a="plu">Interroger</button></div></div>
+ ${R?`<div class="card" style="margin-top:12px;border-color:var(--gold)"><h3>${esc(R[0])} · ${esc(addr||'adresse non précisée')}</h3><p>${esc(R[1])}</p><p class="note" style="margin-top:8px"><b>Indicatif :</b> seul le règlement du PLU de la commune et le service urbanisme font foi.</p></div>`:''}
+ <div class="grid g3" style="margin-top:12px">
+  <div class="card"><h3>Géoportail de l'urbanisme</h3><p class="note">Zonage et règlement du PLU de la parcelle.</p><a class="btn" style="margin-top:10px" href="https://www.geoportail-urbanisme.gouv.fr/map/" target="_blank" rel="noopener">Ouvrir ↗</a></div>
+  <div class="card"><h3>Cadastre</h3><p class="note">Plan cadastral et références de parcelle.</p><a class="btn" style="margin-top:10px" href="https://www.cadastre.gouv.fr/scpc/rechercherPlan.do" target="_blank" rel="noopener">Ouvrir ↗</a></div>
+  <div class="card"><h3>Formalités</h3><p class="note">Déclaration préalable ou permis : fiche officielle.</p><a class="btn" style="margin-top:10px" href="https://www.service-public.fr/particuliers/vosdroits/N319" target="_blank" rel="noopener">Ouvrir ↗</a></div></div>`}
+
+/* ---- portail QR ---- */
+const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+function portalLink(c){const d=c.devis,p={r:c.ref,n:(c.prenom?c.prenom+' ':'')+c.nom,v:c.ville,t:d.tva,c:d.reco,o:d.opts.map(o=>[o.k,o.nom,Math.round(optHT(o)),o.desc]),m:S.cfg.mail||'',e:S.cfg.tel||'',d:today()};
+ return location.href.split('#')[0]+'#p='+b64e(p)}
+function vQr(){const c=C();if(!c)return needClient();const link=portalLink(c);
+ return `<div class="vh"><div><h1>Portail QR</h1><p class="sub">${esc(c.ref)} · accès client en lecture seule</p></div></div>
+ <div class="grid g2"><div class="card"><h3>QR · ${esc(c.ref)}</h3><div class="qrbox" id="qr"></div><p class="note" style="margin-top:10px">Le client scanne ce code : il voit ses options de devis et coche ses choix, qui vous arrivent par e-mail. Il ne peut rien modifier ni exporter.</p>
+  <div class="tools" style="margin-top:10px"><button class="btn" data-a="copyLink">Copier le lien</button><a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Aperçu portail ↗</a><button class="btn" data-a="pdfQr">🖨 Imprimer le QR</button></div></div>
+  <div class="card"><h3>Contenu partagé</h3><p>${esc(c.prenom)} ${esc(c.nom)} · ${esc(c.ville)}</p>${c.devis.opts.map(o=>`<div class="row" style="cursor:default"><div><b>Option ${esc(o.k)} · ${esc(o.nom)}</b><small>${esc(o.desc)}</small></div><span class="num">${eur(ttc(optHT(o),c.devis.tva))} TTC</span></div>`).join('')}
+  ${S.cfg.mail?'':'<p class="note" style="color:var(--gold2)">⚠️ Renseignez l\'e-mail EXTRA dans Réglages pour recevoir les choix des clients.</p>'}</div></div>`}
+function drawQr(){const c=C(),el=$('qr');if(!c||!el)return;el.innerHTML='';
+ if(window.QRCode){new QRCode(el,{text:portalLink(c),width:220,height:220,correctLevel:QRCode.CorrectLevel.L})}else el.innerHTML='<p style="color:#000;max-width:220px;font-size:13px">QR indisponible hors connexion. Utilisez « Copier le lien ».</p>'}
+function portal(p){document.body.innerHTML=`<div class="portal"><div class="top"><div class="logo" style="padding:0">EXTR<span>A</span><small>ESPACE CLIENT · ${esc(p.r)}</small></div><h1 style="margin-top:14px">Bonjour ${esc(p.n)}</h1><p class="sub" style="margin:4px 0 0">Votre proposition du ${esc(fd(p.d))}${p.v?' · '+esc(p.v):''}</p></div>
+ <h2>Vos options</h2>${p.o.map(o=>`<div class="opt ${o[0]===p.c?'reco':''}" style="margin-bottom:12px">${o[0]===p.c?'<span class="badge">CONSEILLÉ PAR EXTRA</span>':''}<label style="display:flex;gap:10px;align-items:center;color:var(--text);font-size:16px"><input type="radio" name="opt" value="${esc(o[0])}" ${o[0]===p.c?'checked':''}> <b>Option ${esc(o[0])} · ${esc(o[1])}</b></label><p class="note" style="margin:4px 0 6px 28px">${esc(o[3])}</p><div class="price" style="margin-left:28px">${eur(ttc(o[2],p.t))} <span class="note">TTC</span></div><div class="note" style="margin-left:28px">${eur(o[2])} HT · TVA ${String(p.t).replace('.',',')} %</div></div>`).join('')}
+ <div class="card"><h2>Options complémentaires</h2>${['Pack clim','Visio conseil','Suivi de chantier'].map(x=>`<label style="display:flex;gap:10px;align-items:center;color:var(--text);font-size:16px;margin:10px 0"><input type="checkbox" value="${x}"> ${x}</label>`).join('')}
+ <label style="margin-top:6px">Un message pour nous ?<textarea id="pm" rows="3"></textarea></label><button class="btn g" id="send" style="margin-top:12px;width:100%;justify-content:center">Envoyer ma demande à EXTRA</button><p class="note" id="sent" style="margin-top:8px"></p></div>
+ <p class="note" style="text-align:center;margin-top:20px">Document consultable uniquement · EXTRA — Ingénierie & Conseil Travaux${p.e?' · '+esc(p.e):''}<br>Conçu et développé par Saïd OUFQIR</p></div>`;
+ $('send').onclick=()=>{const o=(document.querySelector('input[name=opt]:checked')||{}).value||'',x=[...document.querySelectorAll('.card input[type=checkbox]:checked')].map(i=>i.value);
+  const body=`Dossier ${p.r} — ${p.n}\nOption choisie : ${o}\nOptions complémentaires : ${x.join(', ')||'aucune'}\n\nMessage : ${$('pm').value}`;
+  location.href=`mailto:${p.m}?subject=${encodeURIComponent('Choix client '+p.r)}&body=${encodeURIComponent(body)}`;$('sent').textContent=p.m?'Votre messagerie s\'ouvre avec votre demande : il ne reste qu\'à l\'envoyer.':'Votre messagerie s\'ouvre : ajoutez l\'adresse de votre conseiller EXTRA.'}}
+
+/* ---- affaires ---- */
+function vAff(){const cols=STATUTS.map(s=>{const A=S.clients.filter(c=>c.statut===s);return `<div class="col"><h3><span>${s}</span><span>${A.length}</span></h3><div class="note">${eur(A.reduce((t,c)=>t+valeur(c),0))} HT</div>${A.map(c=>`<div class="mini" data-open="${c.id}"><b>${esc(c.nom)} ${esc(c.prenom)}</b><br><span class="note">${esc(c.ville)} · ${eur(valeur(c))}</span><select data-st="${c.id}" style="margin-top:6px;padding:5px;font-size:13px">${STATUTS.map(t=>`<option ${t===s?'selected':''}>${t}</option>`).join('')}</select></div>`).join('')}</div>`}).join('');
+ return `<div class="vh"><div><h1>Affaires</h1><p class="sub">Pilotage commercial · du prospect au chantier terminé</p></div></div><div class="kan">${cols}</div>
+ <div class="grid g3" style="margin-top:12px"><div class="card"><h3>Avis Google</h3><p class="note">Demander un avis à chaque dossier terminé : ${S.clients.filter(c=>c.statut==='Terminé').length} client(s) à solliciter.</p></div><div class="card"><h3>Réseaux</h3><p class="note">Publier les photos avant / après des dossiers terminés, avec l'accord du client.</p></div><div class="card"><h3>Appels d'offres</h3><p class="note">Veille sur les plateformes de marchés publics des Hauts-de-France pour les missions AMO et MOE.</p></div></div>`}
+
+/* ---- réglages ---- */
+function vSet(){const g=S.cfg;return `<div class="vh"><div><h1>Réglages</h1><p class="sub">Coordonnées EXTRA et sauvegarde</p></div></div>
+ <div class="card"><h3>Coordonnées affichées aux clients</h3><div class="form"><label>E-mail EXTRA (réception des choix clients)<input data-cfg="mail" type="email" value="${esc(g.mail)}"></label><label>Téléphone<input data-cfg="tel" value="${esc(g.tel)}"></label><label>Site internet<input data-cfg="site" value="${esc(g.site)}"></label></div></div>
+ <div class="card" style="margin-top:12px"><h3>Sauvegarde</h3><p class="note">Les données sont enregistrées sur cet appareil. Sauvegardez régulièrement, surtout avant de changer d'appareil.</p><div class="tools" style="margin-top:10px"><button class="btn" data-a="bak">⬇ Sauvegarder</button><label class="btn">⬆ Restaurer<input type="file" id="rst" accept=".json" style="display:none"></label><button class="btn d" data-a="reset">Réinitialiser l'exemple</button></div></div>`}
+
+/* ---- PDF ---- */
+function head(c,t){return `<div class="hd"><div><h1>EXTRA</h1><div>Ingénierie & Conseil Travaux · Hauts-de-France${S.cfg.tel?' · '+esc(S.cfg.tel):''}${S.cfg.mail?' · '+esc(S.cfg.mail):''}</div></div><div style="text-align:right"><b>${t}</b><br>Réf. ${esc(c.ref)}<br>${fd(today())}</div></div><p><b>${esc(c.prenom)} ${esc(c.nom)}</b><br>${esc(c.adr)} ${esc(c.ville)}</p>`}
+function printHtml(h){$('print').innerHTML=`<div class="pr">${h}<div class="ft">EXTRA — document généré par Field OS · conçu et développé par Saïd OUFQIR</div></div>`;setTimeout(()=>print(),60)}
+function pdfDevis(){const c=C(),d=c.devis;printHtml(head(c,'PROPOSITION DE DEVIS')+`<p>${esc(c.demande)}</p>`+d.opts.map(o=>{const ht=optHT(o);return `<h2>Option ${esc(o.k)} — ${esc(o.nom)}${d.reco===o.k?' (recommandée)':''}${d.choix===o.k?' — RETENUE':''}</h2><p>${esc(o.desc)}</p><table><thead><tr><th>Désignation</th><th class="num">Qté</th><th>Unité</th><th class="num">PU HT</th><th class="num">Total HT</th></tr></thead><tbody>${o.lines.map(l=>`<tr><td>${esc(l.lib)}</td><td class="num">${l.q}</td><td>${esc(l.u)}</td><td class="num">${eur(l.pu)}</td><td class="num">${eur((+l.q||0)*(+l.pu||0))}</td></tr>`).join('')}<tr><td colspan="4"><b>Total HT</b></td><td class="num"><b>${eur(ht)}</b></td></tr><tr><td colspan="4">TVA ${String(d.tva).replace('.',',')} %</td><td class="num">${eur(ht*d.tva/100)}</td></tr><tr><td colspan="4"><b>Total TTC</b></td><td class="num"><b>${eur(ttc(ht,d.tva))}</b></td></tr></tbody></table>`}).join('')+`<p style="margin-top:12px">Proposition valable 3 mois. Bon pour accord (date et signature) :</p>`)}
+function rapport(){const c=C();printHtml(head(c,'RAPPORT DE VISITE')+`<h2>Demande</h2><p>${esc(c.demande)||'—'}</p><p>Budget annoncé : ${esc(c.budget)||'—'} · Date de visite : ${fd(c.visite)}</p><h2>Zones</h2><p>${esc(c.zones)||'—'}</p><h2>Constats</h2><p style="white-space:pre-wrap">${esc(c.notes)||'—'}</p><h2>Préconisations</h2><p>${c.packs.length?esc(c.packs.join(' · ')):'—'}</p>${c.photos.length?`<h2>Photos</h2>${c.photos.map(p=>`<img src="${p.data}" alt="">`).join('')}`:''}<h2>Scénarios chiffrés</h2><table><tbody>${c.devis.opts.map(o=>`<tr><td>Option ${esc(o.k)} — ${esc(o.nom)}</td><td class="num">${eur(optHT(o))} HT</td><td class="num">${eur(ttc(optHT(o),c.devis.tva))} TTC</td></tr>`).join('')}</tbody></table>`)}
+
+/* ---- photos ---- */
+function addPhotos(files){const c=C();if(!c)return;let n=files.length;[...files].forEach(f=>{const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const m=1024,k=Math.min(1,m/Math.max(img.width,img.height)),cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+ c.photos.push({id:uid(),data:cv.toDataURL('image/jpeg',.6),leg:'',date:today()});if(!--n){if(!save())c.photos.pop();render()}};img.src=r.result};r.readAsDataURL(f)})}
+
+/* ---- événements ---- */
+document.addEventListener('click',e=>{const v=e.target.closest('[data-v]');if(v){go(v.dataset.v);return}
+ const o=e.target.closest('[data-open]');if(o&&!e.target.closest('select')){S.cur=o.dataset.open;go('dossier');return}
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,c=C();
+ const A={newClient:()=>{const n={id:uid(),ref:'DOS-'+new Date().getFullYear()+'-'+String(Math.floor(1000+Math.random()*8999)),nom:'Nouveau client',prenom:'',type:'Particulier',adr:'',ville:'',tel:'',mail:'',cad:'',statut:'Prospect',visite:'',demande:'',budget:'',zones:'',notes:'',packs:[],photos:[],created:today(),devis:{tva:10,reco:'B',choix:'',opts:['A','B','C'].map((k,i)=>({k,nom:['Standard','Confort','Premium'][i],desc:'',lines:[{lib:'',q:1,u:'ens',pu:0}]}))}};S.clients.unshift(n);S.cur=n.id;go('dossier')},
+  delClient:()=>{if(!confirm('Supprimer ce dossier ?'))return;S.clients=S.clients.filter(x=>x.id!==S.cur);S.cur=null;go('clients')},
+  clearDemo:()=>{if(!confirm('Vider les données d\'exemple ?'))return;S.clients=[];S.arts=[];S.demo=false;S.cur=null;go('home')},
+  reco:()=>{c.devis.reco=b.dataset.k;save();render()},choix:()=>{c.devis.choix=c.devis.choix===b.dataset.k?'':b.dataset.k;if(c.devis.choix&&!signedStat(c.statut))c.statut='Signé';save();render();toast(c.devis.choix?'Option '+b.dataset.k+' retenue · dossier passé en Signé':'Choix retiré')},
+  addLn:()=>{c.devis.opts[+b.dataset.i].lines.push({lib:'',q:1,u:'u',pu:0});save();render()},delLn:()=>{c.devis.opts[+b.dataset.i].lines.splice(+b.dataset.j,1);save();render()},
+  pdfDevis,rapport,pdfQr:()=>{const el=$('qr').querySelector('img,canvas');const src=el?(el.tagName==='CANVAS'?el.toDataURL():el.src):'';printHtml(head(c,'ACCÈS ESPACE CLIENT')+`<p>Scannez ce code avec l'appareil photo de votre téléphone pour consulter votre proposition et nous transmettre vos choix.</p>${src?`<p style="text-align:center"><img src="${src}" style="width:60mm;display:inline-block"></p>`:''}`)},
+  copyLink:async()=>{try{await navigator.clipboard.writeText(portalLink(c));toast('Lien copié')}catch(x){prompt('Copiez le lien :',portalLink(c))}},
+  delPh:()=>{c.photos=c.photos.filter(p=>p.id!==b.dataset.id);save();render()},
+  addArt:()=>{S.arts.push({id:uid(),metier:'',nom:'',tel:'',mail:'',ville:'',note:''});save();render()},delArt:()=>{S.arts=S.arts.filter(x=>x.id!==b.dataset.id);save();render()},
+  plu:()=>{PLU.q=$('pq').value;PLU.t=$('pt').value;if(!PLU.t)return toast('Choisissez un type de travaux');render()},
+  bak:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='EXTRA_FieldOS_sauvegarde_'+today()+'.json';a.click()},
+  reset:()=>{if(!confirm('Effacer toutes les données et recharger l\'exemple ?'))return;S=sample();save();render()}};
+ if(A[a])A[a]()});
+document.addEventListener('change',e=>{const t=e.target,c=C();
+ if(t.dataset.f&&c){c[t.dataset.f]=t.value;save();if(['statut','type','nom','prenom','ville'].includes(t.dataset.f))render()}
+ else if(t.dataset.pack&&c){c.packs=t.checked?[...new Set([...c.packs,t.dataset.pack])]:c.packs.filter(p=>p!==t.dataset.pack);save()}
+ else if(t.dataset.ln&&c){const [i,j,k]=t.dataset.ln.split('.');const l=c.devis.opts[+i].lines[+j];l[k]=['q','pu'].includes(k)?(+t.value||0):t.value;save();render()}
+ else if(t.dataset.on&&c){c.devis.opts[+t.dataset.on].nom=t.value;save()}else if(t.dataset.od&&c){c.devis.opts[+t.dataset.od].desc=t.value;save()}
+ else if(t.id==='tva'&&c){c.devis.tva=+t.value;save();render()}
+ else if(t.dataset.pl&&c){const p=c.photos.find(x=>x.id===t.dataset.pl);if(p){p.leg=t.value;save()}}
+ else if(t.dataset.art){const [id,k]=t.dataset.art.split('.');const a=S.arts.find(x=>x.id===id);if(a){a[k]=t.value;save()}}
+ else if(t.dataset.st){const x=S.clients.find(y=>y.id===t.dataset.st);if(x){x.statut=t.value;save();render()}}
+ else if(t.dataset.cfg){S.cfg[t.dataset.cfg]=t.value;save()}
+ else if(t.id==='ph'&&t.files.length)addPhotos(t.files);
+ else if(t.id==='rst'&&t.files[0]){const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.clients)throw 0;S=x;save();render();toast('Sauvegarde restaurée')}catch(err){toast('Fichier invalide')}};r.readAsText(t.files[0])}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){Q=e.target.value;const p=e.target.selectionStart;render();const n=$('q');n.focus();n.setSelectionRange(p,p)}});
+const m=location.hash.match(/^#p=([\w-]+)/);
+if(m){try{portal(b64d(m[1]))}catch(err){document.body.innerHTML='<p style="padding:30px">Lien invalide ou incomplet.</p>'}}else render();
+}
+</script>
+<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body>
+</html>
