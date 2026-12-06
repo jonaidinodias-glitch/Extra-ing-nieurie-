@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EXTRA Ingénierie — Vos travaux maîtrisés</title>
+<meta name="description" content="EXTRA Ingénierie & Conseil Travaux — Accompagnement achat, rénovation, maîtrise d'œuvre, permis de construire. Hauts-de-France.">
+<meta name="theme-color" content="#060b18">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#060b18;--bg2:#0d1424;--bg3:#111b30;
+  --border:#1a2744;--border2:#243354;
+  --text:#e2e8f0;--text2:#8899b4;--text3:#566888;
+  --accent:#2563eb;--accent2:#3b82f6;--accent-glow:rgba(37,99,235,.15);
+  --good:#10b981;--good-bg:rgba(16,185,129,.1);
+  --warn:#f59e0b;--warn-bg:rgba(245,158,11,.1);
+  --bad:#ef4444;
+  --mono:'JetBrains Mono',monospace;
+  --sans:'Inter',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-text-size-adjust:100%}
+body{min-height:100vh;overflow-x:hidden;
+  background-image:
+    linear-gradient(rgba(26,39,68,.25) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(26,39,68,.25) 1px,transparent 1px);
+  background-size:60px 60px;
+  background-attachment:fixed;
+}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+button{cursor:pointer;font:inherit;border:none;background:none;color:inherit}
+input,select,textarea{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--border);padding:.6rem .8rem;border-radius:2px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-glow)}
+textarea{resize:vertical;min-height:80px}
+
+/* Layout */
+.wrap{max-width:1200px;margin:0 auto;padding:0 1.25rem}
+.grid2{display:grid;grid-template-columns:1fr;gap:1.5rem}
+.grid3{display:grid;grid-template-columns:1fr;gap:1.25rem}
+@media(min-width:640px){.grid2{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:768px){.grid3{grid-template-columns:repeat(3,1fr)}}
+section{padding:5rem 0}
+section:nth-child(even){background:rgba(13,20,36,.5)}
+
+/* Typography */
+.h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.h2{font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.h3{font-size:1.1rem;font-weight:700}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.label{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
+.accent{color:var(--accent2)}
+.good{color:var(--good)}
+
+/* Cards */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:2px;padding:1.5rem;position:relative;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:var(--border2);box-shadow:0 4px 24px rgba(0,0,0,.3)}
+.card-accent{border-left:3px solid var(--accent)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.5rem;font-weight:700;font-size:.9rem;border-radius:2px;transition:all .2s}
+.btn-primary{background:var(--accent);color:#fff;border:1px solid var(--accent)}
+.btn-primary:hover{background:var(--accent2);text-decoration:none;transform:translateY(-1px);box-shadow:0 4px 16px rgba(37,99,235,.3)}
+.btn-outline{border:1px solid var(--border);color:var(--text2)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent2);text-decoration:none}
+.btn-good{background:var(--good);color:#000;border:1px solid var(--good)}
+.btn-good:hover{opacity:.9;text-decoration:none;transform:translateY(-1px)}
+
+/* Status dot */
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px}
+.dot-green{background:var(--good);box-shadow:0 0 8px var(--good)}
+.dot-blue{background:var(--accent2);box-shadow:0 0 8px var(--accent2)}
+.dot-warn{background:var(--warn);box-shadow:0 0 8px var(--warn)}
+
+/* Badge */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:.2rem .6rem;font-size:.7rem;font-weight:700;border-radius:2px;letter-spacing:.04em;text-transform:uppercase}
+.badge-blue{background:var(--accent-glow);color:var(--accent2);border:1px solid rgba(37,99,235,.2)}
+.badge-green{background:var(--good-bg);color:var(--good);border:1px solid rgba(16,185,129,.2)}
+.badge-warn{background:var(--warn-bg);color:var(--warn);border:1px solid rgba(245,158,11,.2)}
+
+/* Progress bar */
+.progress{height:4px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.progress-bar{height:100%;background:var(--accent);transition:width .6s ease}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(6,11,24,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:.6rem 0}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;padding:0 1.25rem}
+.nav-brand{font-weight:900;font-size:1.3rem;letter-spacing:-.03em;display:flex;align-items:center;gap:.4rem}
+.nav-brand span:first-child{color:var(--accent2)}
+.nav-links{display:none;gap:1.5rem;font-size:.85rem;font-weight:500}
+.nav-links a{color:var(--text2)}
+.nav-links a:hover{color:var(--text);text-decoration:none}
+.nav-toggle{display:flex;flex-direction:column;gap:4px;padding:8px}
+.nav-toggle span{width:20px;height:2px;background:var(--text2);transition:.2s}
+@media(min-width:768px){.nav-links{display:flex}.nav-toggle{display:none}}
+
+/* Mobile menu */
+.mobile-menu{display:none;position:fixed;top:52px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--border);padding:1rem;z-index:99}
+.mobile-menu.open{display:flex;flex-direction:column;gap:.8rem}
+.mobile-menu a{color:var(--text2);font-size:.9rem;padding:.5rem 0}
+
+/* Hero */
+.hero{padding:7rem 0 4rem;position:relative}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center}
+@media(min-width:768px){.hero-grid{grid-template-columns:1fr 1fr}}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.stat-box{text-align:center;padding:1rem;background:var(--bg2);border:1px solid var(--border);border-radius:2px}
+.stat-num{font-family:var(--mono);font-size:1.8rem;font-weight:800;color:var(--accent2)}
+.stat-label{font-size:.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-top:.2rem}
+
+/* Blueprint panel */
+.blueprint{background:var(--bg2);border:1px solid var(--border);border-radius:2px;padding:1.5rem;position:relative}
+.blueprint::before{content:'EXTRA — DIAGNOSTIC';position:absolute;top:8px;right:12px;font-family:var(--mono);font-size:.6rem;color:var(--text3);letter-spacing:.1em}
+
+/* Steps */
+.step{display:flex;gap:1rem;align-items:flex-start;padding:1.25rem 0;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:none}
+.step-num{font-family:var(--mono);font-weight:800;font-size:1.3rem;color:var(--accent2);min-width:2.5rem;text-align:center;line-height:1}
+.step-content h4{font-weight:700;margin-bottom:.2rem}
+.step-content p{font-size:.85rem;color:var(--text2)}
+
+/* Simulator */
+.sim-result{background:var(--bg3);border:1px solid var(--border2);border-radius:2px;padding:1.5rem;text-align:center;margin-top:1.5rem}
+.sim-price{font-family:var(--mono);font-size:2.5rem;font-weight:900;color:var(--good)}
+.sim-range{font-size:.85rem;color:var(--text2);margin-top:.3rem}
+
+/* Projects */
+.project-card{overflow:hidden}
+.project-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
+.project-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin:.6rem 0}
+.project-metric{display:flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.85rem}
+
+/* FAQ */
+.faq-item{border-bottom:1px solid var(--border);padding:1rem 0;cursor:pointer}
+.faq-q{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.95rem}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;font-size:.9rem;color:var(--text2)}
+.faq-item.open .faq-a{max-height:400px;padding-top:.8rem}
+.faq-icon{transition:transform .3s;font-size:1.2rem;color:var(--text3)}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+
+/* Ecosystem */
+.eco-card{border-top:3px solid var(--accent);padding:2rem 1.5rem}
+.eco-card.eco-green{border-top-color:var(--good)}
+.eco-card.eco-warn{border-top-color:var(--warn)}
+
+/* Animate */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* Zone */
+.city-chip{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .8rem;background:var(--bg2);border:1px solid var(--border);border-radius:2px;font-size:.8rem;font-weight:600;margin:.3rem}
+.city-chip .km{font-family:var(--mono);color:var(--text3);font-size:.7rem}
+
+/* Contact form */
+.form-grid{display:grid;grid-template-columns:1fr;gap:1rem}
+@media(min-width:640px){.form-grid{grid-template-columns:1fr 1fr}}
+.form-full{grid-column:1/-1}
+.form-label{display:block;font-size:.8rem;font-weight:600;color:var(--text2);margin-bottom:.3rem}
+.form-note{font-size:.75rem;color:var(--text3);margin-top:.3rem}
+.form-success{background:var(--good-bg);border:1px solid rgba(16,185,129,.3);padding:1.5rem;text-align:center;border-radius:2px}
+.form-success h3{color:var(--good);margin-bottom:.5rem}
+
+/* Toast */
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--good);color:#000;padding:.8rem 1.5rem;border-radius:2px;font-weight:700;font-size:.85rem;z-index:200;transition:transform .3s;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* Pricing */
+.price-card{text-align:center;padding:2rem;border:2px solid var(--border)}
+.price-card.featured{border-color:var(--accent);box-shadow:0 0 30px var(--accent-glow)}
+.price-amount{font-family:var(--mono);font-size:2.8rem;font-weight:900;line-height:1}
+.price-unit{font-size:.9rem;color:var(--text3);font-weight:400}
+.price-list{text-align:left;margin:1.5rem 0}
+.price-list li{padding:.4rem 0;font-size:.85rem;color:var(--text2);display:flex;align-items:center;gap:.5rem}
+.price-list li::before{content:'✓';color:var(--good);font-weight:700}
+
+/* Radar */
+.radar-row{display:flex;align-items:center;gap:.8rem;padding:.6rem 0;border-bottom:1px solid var(--border)}
+.radar-row:last-child{border-bottom:none}
+.radar-label{min-width:140px;font-size:.8rem;font-weight:600}
+.radar-bar{flex:1;height:8px;background:var(--bg3);border-radius:2px;overflow:hidden}
+.radar-fill{height:100%;border-radius:2px;transition:width .8s ease}
+.radar-val{font-family:var(--mono);font-size:.8rem;min-width:40px;text-align:right;color:var(--text2)}
+
+/* Footer */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:3rem 0 1.5rem}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:2rem}
+@media(min-width:640px){.footer-grid{grid-template-columns:repeat(3,1fr)}}
+.footer-col h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:.8rem}
+.footer-col a{display:block;color:var(--text2);font-size:.85rem;padding:.2rem 0}
+.footer-bottom{text-align:center;padding-top:2rem;margin-top:2rem;border-top:1px solid var(--border);font-size:.75rem;color:var(--text3)}
+</style>
+</head>
+<body>
+
+<!-- ==================== NAV ==================== -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-brand"><span>EXTRA</span> <span style="color:var(--text2);font-weight:500;font-size:.9rem">Ingénierie</span></a>
+    <div class="nav-links">
+      <a href="#missions">Missions</a>
+      <a href="#methode">Méthode</a>
+      <a href="#simulateur">Simulateur</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#ecosysteme">Écosystème</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="btn btn-primary" style="padding:.45rem 1rem;font-size:.8rem">Demander une visite</a>
+    </div>
+    <button class="nav-toggle" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#missions" onclick="closeMenu()">Missions</a>
+  <a href="#methode" onclick="closeMenu()">Méthode</a>
+  <a href="#simulateur" onclick="closeMenu()">Simulateur</a>
+  <a href="#realisations" onclick="closeMenu()">Réalisations</a>
+  <a href="#ecosysteme" onclick="closeMenu()">Écosystème</a>
+  <a href="#faq" onclick="closeMenu()">FAQ</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div style="margin-bottom:1rem">
+          <span class="badge badge-green"><span class="dot dot-green"></span>Opérationnel — Hauts-de-France</span>
+        </div>
+        <h1 class="h1">Vos travaux maîtrisés,<br><span class="accent">de l'idée aux clés.</span></h1>
+        <p style="color:var(--text2);margin:1.2rem 0;font-size:1.05rem;max-width:500px">
+          Conseil, expertise, maîtrise d'œuvre et accompagnement achat immobilier.
+          40 ans d'expérience cumulée au service de votre projet.
+        </p>
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+          <a href="#contact" class="btn btn-primary">⬒ Demander une visite-conseil</a>
+          <a href="#simulateur" class="btn btn-outline">◈ Estimer mon projet</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-num" data-count="40">0</div>
+            <div class="stat-label">Ans d'expérience cumulée</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" data-count="3">0</div>
+            <div class="stat-label">Pôles d'expertise</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" style="font-size:1.1rem" data-count="100">0</div>
+            <div class="stat-label">% Indépendant</div>
+          </div>
+        </div>
+      </div>
+      <div class="blueprint reveal">
+        <div class="label" style="margin-bottom:1rem">⬒ Diagnostic en cours</div>
+        <svg viewBox="0 0 400 280" style="width:100%;opacity:.85" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="10" width="380" height="260" fill="none" stroke="#1a2744" stroke-width="1"/>
+          <rect x="20" y="20" width="160" height="120" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4"/>
+          <text x="100" y="85" text-anchor="middle" fill="#8899b4" font-size="11" font-family="Inter">Séjour</text>
+          <text x="100" y="100" text-anchor="middle" fill="#2563eb" font-size="9" font-family="JetBrains Mono">28 m²</text>
+          <rect x="190" y="20" width="100" height="80" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4"/>
+          <text x="240" y="60" text-anchor="middle" fill="#8899b4" font-size="11" font-family="Inter">Cuisine</text>
+          <text x="240" y="75" text-anchor="middle" fill="#2563eb" font-size="9" font-family="JetBrains Mono">12 m²</text>
+          <rect x="300" y="20" width="80" height="80" fill="none" stroke="#10b981" stroke-width="1.5"/>
+          <text x="340" y="60" text-anchor="middle" fill="#8899b4" font-size="11" font-family="Inter">SDB</text>
+          <text x="340" y="75" text-anchor="middle" fill="#10b981" font-size="9" font-family="JetBrains Mono">6 m²</text>
+          <rect x="20" y="150" width="120" height="110" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4"/>
+          <text x="80" y="205" text-anchor="middle" fill="#8899b4" font-size="11" font-family="Inter">Chambre 1</text>
+          <text x="80" y="220" text-anchor="middle" fill="#f59e0b" font-size="9" font-family="JetBrains Mono">14 m²</text>
+          <rect x="150" y="150" width="120" height="110" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4"/>
+          <text x="210" y="205" text-anchor="middle" fill="#8899b4" font-size="11" font-family="Inter">Chambre 2</text>
+          <text x="210" y="220" text-anchor="middle" fill="#2563eb" font-size="9" font-family="JetBrains Mono">13 m²</text>
+          <rect x="280" y="110" width="100" height="60" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4"/>
+          <text x="330" y="145" text-anchor="middle" fill="#8899b4" font-size="11" font-family="Inter">Hall</text>
+          <!-- Annotations -->
+          <circle cx="30" cy="30" r="4" fill="#ef4444"/>
+          <text x="38" y="34" fill="#ef4444" font-size="7" font-family="JetBrains Mono">Isolation à reprendre</text>
+          <circle cx="310" cy="30" r="4" fill="#10b981"/>
+          <text x="318" y="34" fill="#10b981" font-size="7" font-family="JetBrains Mono">VMC à créer</text>
+          <circle cx="160" cy="160" r="4" fill="#f59e0b"/>
+          <text x="168" y="164" fill="#f59e0b" font-size="7" font-family="JetBrains Mono">Menuiseries à changer</text>
+        </svg>
+        <div style="display:flex;justify-content:space-between;margin-top:1rem;font-size:.75rem">
+          <span style="color:var(--text3)">Surface totale : <span class="mono" style="color:var(--accent2)">95 m²</span></span>
+          <span style="color:var(--text3)">Points d'alerte : <span class="mono" style="color:var(--warn)">3</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== EXPERTISES RADAR ==================== -->
+<section>
+  <div class="wrap">
+    <div class="label" style="margin-bottom:.5rem">◈ Compétences</div>
+    <h2 class="h2">Radar d'expertise</h2>
+    <p style="color:var(--text2);margin:.6rem 0 2rem;max-width:600px">40 ans cumulés de terrain — Vinci, Bouygues, réhabilitation, construction neuve, tous corps d'état.</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="radar-row"><span class="radar-label">Réhabilitation</span><div class="radar-bar"><div class="radar-fill" style="width:95%;background:var(--accent2)"></div></div><span class="radar-val">95</span></div>
+        <div class="radar-row"><span class="radar-label">Gros œuvre</span><div class="radar-bar"><div class="radar-fill" style="width:90%;background:var(--accent2)"></div></div><span class="radar-val">90</span></div>
+        <div class="radar-row"><span class="radar-label">Second œuvre TCE</span><div class="radar-bar"><div class="radar-fill" style="width:92%;background:var(--accent2)"></div></div><span class="radar-val">92</span></div>
+        <div class="radar-row"><span class="radar-label">Chiffrage / Économie</span><div class="radar-bar"><div class="radar-fill" style="width:88%;background:var(--good)"></div></div><span class="radar-val">88</span></div>
+        <div class="radar-row"><span class="radar-label">Urbanisme / DP / PC</span><div class="radar-bar"><div class="radar-fill" style="width:80%;background:var(--good)"></div></div><span class="radar-val">80</span></div>
+        <div class="radar-row"><span class="radar-label">Diagnostic énergétique</span><div class="radar-bar"><div class="radar-fill" style="width:75%;background:var(--warn)"></div></div><span class="radar-val">75</span></div>
+        <div class="radar-row"><span class="radar-label">Pilotage multi-lots</span><div class="radar-bar"><div class="radar-fill" style="width:93%;background:var(--accent2)"></div></div><span class="radar-val">93</span></div>
+      </div>
+      <div class="card">
+        <h3 class="h3" style="margin-bottom:1rem">Certifications & Habilitations</h3>
+        <div style="display:flex;flex-direction:column;gap:.6rem">
+          <div style="display:flex;align-items:center;gap:.6rem"><span class="dot dot-green"></span><span style="font-size:.85rem">SS4 mixte (amiante sous-section 4)</span></div>
+          <div style="display:flex;align-items:center;gap:.6rem"><span class="dot dot-green"></span><span style="font-size:.85rem">Habilitation électrique BT — B1, B2, BC, BR</span></div>
+          <div style="display:flex;align-items:center;gap:.6rem"><span class="dot dot-green"></span><span style="font-size:.85rem">CACES / Travaux en hauteur</span></div>
+          <div style="display:flex;align-items:center;gap:.6rem"><span class="dot dot-green"></span><span style="font-size:.85rem">Conduite de travaux TCE — Logements collectifs</span></div>
+          <div style="display:flex;align-items:center;gap:.6rem"><span class="dot dot-green"></span><span style="font-size:.85rem">Métreur / Économiste de la construction</span></div>
+          <div style="display:flex;align-items:center;gap:.6rem"><span class="dot dot-blue"></span><span style="font-size:.85rem">+20 ans d'expérience (Vinci → Bouygues)</span></div>
+        </div>
+        <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border)">
+          <div class="label" style="margin-bottom:.4rem">Spécialisation principale</div>
+          <div style="font-weight:700;font-size:1.1rem">Réhabilitation de logements collectifs</div>
+          <div style="font-size:.85rem;color:var(--text2)">Cités minières, résidences sociales, copropriétés</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MISSIONS ==================== -->
+<section id="missions">
+  <div class="wrap">
+    <div class="label" style="margin-bottom:.5rem">⬒ Pôles d'intervention</div>
+    <h2 class="h2">Nos missions</h2>
+    <p style="color:var(--text2);margin:.6rem 0 2rem;max-width:600px">3 pôles complémentaires — du particulier qui achète un bien au maître d'ouvrage qui pilote un programme.</p>
+    <div class="grid3">
+      <!-- Particuliers -->
+      <div class="card card-accent reveal">
+        <span class="badge badge-blue" style="margin-bottom:1rem">Pôle 1</span>
+        <h3 class="h3" style="margin-bottom:.8rem">🏠 Particuliers</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.5rem">
+          <li style="font-size:.85rem;color:var(--text2);padding-left:1rem;border-left:2px solid var(--border)">Visite-conseil avant achat immobilier</li>
+          <li style="font-size:.85rem;color:var(--text2);padding-left:1rem;border-left:2px solid var(--border)">Chiffrage travaux et analyse de devis</li>
+          <li style="font-size:.85rem;color:var(--text2);padding-left:1rem;border-left:2px solid var(--border)">Suivi de chantier de rénovation</li>
+          <li style="font-size:.85rem;color:var(--text2);padding-left:1rem;border-left:2px solid var(--border)">Déclaration préalable (DP)</li>
+          <li style="font-size:.85rem;color:var(--text2);padding-left:1rem;border-left:2px solid var(--border)">Permis de construire</li>
+          <li style="font-size:.85rem;color:var(--text2);padding-left:1rem;border-left:2px solid var(--border)">Réception de travaux & levée de réserves</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline" style="margin-top:1.2rem;width:100%;justify-content:center">Demander un devis →</a>
+      </div>
+      <!-- Pros -->
+      <div class="card card-accent reveal" style="border-left-color:var(--good)">
+        <span class="badge badge-green" style="margin-bottom:1rem">Pôle 2</span>
+        <h3 class="h3" style="margin-bottom:.8rem">🏗️ Pros & Collectivités</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.5rem">
+          <li style="font-size:.85rem;color:var(--text2);padding-left:1rem;border-left:2px solid var(--border)">AMO (assistance à maîtrise d'ouvrage)</li>
+          <li style="font-size:.85rem;color:var(--text2);padding-left:1rem;border-left:2px solid var(--border)">OPC (ordonnancement, pilotage, coordination)</li>
+          <li style="font-size:.85rem;color:var(--text2);padding-left:1rem;border-left:2px solid var(--border)">Audit technique de bâtiment</li>
+          <li style="font-size:.85rem;color:var(--text2);padding-left:1rem;border-left:2px solid var(--border)">Conseil technique aux entreprises</li>
+          <li style="font-size:.85rem;color:var(--text2);padding-left:1rem;border-left:2px solid var(--border)">Économie de la construction</li>
+          <li style="font-size:.85rem;color:var(--text2);padding-left:1rem;border-left:2px solid var(--border)">Aide au recrutement BTP</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline" style="margin-top:1.2rem;width:100%;justify-content:center">Nous contacter →</a>
+      </div>
+      <!-- MOE -->
+      <div class="card card-accent reveal" style="border-left-color:var(--warn)">
+        <span class="badge badge-warn" style="margin-bottom:1rem">Pôle 3</span>
+        <h3 class="h3" style="margin-bottom:.8rem">📐 Maîtrise d'œuvre</h3>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.5rem">
+          <li style="font-size:.85rem;color:var(--text2);padding-left:1rem;border-left:2px solid var(--border)">MOE d'exécution (MOEX)</li>
+          <li style="font-size:.85rem;color:var(--text2);padding-left:1rem;border-left:2px solid var(--border)">Plans, métrés, descriptifs</li>
+          <li style="font-size:.85rem;color:var(--text2);padding-left:1rem;border-left:2px solid var(--border)">Consultation et analyse des offres</li>
+          <li style="font-size:.85rem;color:var(--text2);padding-left:1rem;border-left:2px solid var(--border)">Direction de travaux (DET)</li>
+          <li style="font-size:.85rem;color:var(--text2);padding-left:1rem;border-left:2px solid var(--border)">AOR (assistance opérations de réception)</li>
+          <li style="font-size:.85rem;color:var(--text2);padding-left:1rem;border-left:2px solid var(--border)">Visa et synthèse technique</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline" style="margin-top:1.2rem;width:100%;justify-content:center">Échanger sur un projet →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== MÉTHODE ==================== -->
+<section id="methode">
+  <div class="wrap">
+    <div class="label" style="margin-bottom:.5rem">◈ Processus</div>
+    <h2 class="h2">Notre méthode</h2>
+    <p style="color:var(--text2);margin:.6rem 0 2rem;max-width:600px">5 étapes systématiques — du premier appel à la remise des clés.</p>
+    <div class="card" style="max-width:700px">
+      <div class="step reveal"><div class="step-num">01</div><div class="step-content"><h4>Écoute</h4><p>Recueil de votre besoin, de votre budget et de vos contraintes. Gratuit et sans engagement.</p></div></div>
+      <div class="step reveal"><div class="step-num">02</div><div class="step-content"><h4>Visite sur place</h4><p>Diagnostic technique complet du bien : structure, réseaux, isolation, menuiseries, points d'alerte.</p></div></div>
+      <div class="step reveal"><div class="step-num">03</div><div class="step-content"><h4>Rapport & Scénarios</h4><p>Rapport écrit avec photos, chiffrage détaillé et scénarios de travaux (essentiel / confort / complet).</p></div></div>
+      <div class="step reveal"><div class="step-num">04</div><div class="step-content"><h4>Pilotage</h4><p>Consultation des entreprises, suivi de chantier, contrôle qualité, coordination des corps d'état.</p></div></div>
+      <div class="step reveal"><div class="step-num">05</div><div class="step-content"><h4>Réception</h4><p>Vérification complète, levée de réserves, remise du dossier de fin de chantier.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SIMULATEUR ==================== -->
+<section id="simulateur">
+  <div class="wrap">
+    <div class="label" style="margin-bottom:.5rem">⬒ Outil interactif</div>
+    <h2 class="h2">Simulateur de coût travaux</h2>
+    <p style="color:var(--text2);margin:.6rem 0 2rem;max-width:600px">Estimation indicative en 30 secondes. Pour un chiffrage précis, demandez une visite-conseil.</p>
+    <div class="card" style="max-width:700px">
+      <div class="form-grid">
+        <div>
+          <label class="form-label">Type de projet</label>
+          <select id="simType">
+            <option value="renovation-legere">Rénovation légère (peinture, sols, cuisine)</option>
+            <option value="renovation-complete" selected>Rénovation complète (tout sauf structure)</option>
+            <option value="renovation-lourde">Rénovation lourde (structure + tout)</option>
+            <option value="extension">Extension / Surélévation</option>
+            <option value="amenagement-combles">Aménagement de combles</option>
+            <option value="sdb">Salle de bain complète</option>
+            <option value="cuisine">Cuisine complète</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">Surface (m²)</label>
+          <input type="number" id="simSurface" value="80" min="5" max="500" step="5">
+        </div>
+        <div>
+          <label class="form-label">DPE actuel</label>
+          <select id="simDpe">
+            <option value="A">A — Excellent</option>
+            <option value="B">B — Très bon</option>
+            <option value="C">C — Bon</option>
+            <option value="D" selected>D — Moyen</option>
+            <option value="E">E — Passable</option>
+            <option value="F">F — Mauvais</option>
+            <option value="G">G — Très mauvais</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">Ville</label>
+          <select id="simVille">
+            <option value="lens">Lens</option>
+            <option value="bethune">Béthune</option>
+            <option value="arras">Arras</option>
+            <option value="douai">Douai</option>
+            <option value="lille">Lille</option>
+            <option value="lievin">Liévin</option>
+            <option value="henin">Hénin-Beaumont</option>
+            <option value="bruay">Bruay-la-Buissière</option>
+            <option value="valenciennes">Valenciennes</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:1.2rem;width:100%;justify-content:center" onclick="simulate()">◈ Estimer le coût</button>
+      <div id="simResult" class="sim-result" style="display:none">
+        <div class="label" style="margin-bottom:.5rem">Estimation indicative</div>
+        <div class="sim-price" id="simPrice"></div>
+        <div class="sim-range" id="simRange"></div>
+        <div style="margin-top:1rem;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap">
+          <span class="badge badge-blue" id="simBadgeType"></span>
+          <span class="badge badge-green" id="simBadgeSurface"></span>
+        </div>
+        <div style="margin-top:1.2rem;font-size:.8rem;color:var(--text3)">
+          Estimation basée sur les prix moyens du secteur. Pour un chiffrage précis,
+          <a href="#contact">demandez une visite-conseil</a>.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== RÉALISATIONS ==================== -->
+<section id="realisations">
+  <div class="wrap">
+    <div class="label" style="margin-bottom:.5rem">◈ Portfolio</div>
+    <h2 class="h2">Projets accompagnés</h2>
+    <p style="color:var(--text2);margin:.6rem 0 2rem;max-width:600px">Quelques exemples de missions réalisées dans les Hauts-de-France.</p>
+    <div class="grid3">
+      <div class="card project-card reveal">
+        <div class="project-header">
+          <span class="badge badge-blue">Particulier</span>
+          <span class="mono" style="font-size:.75rem;color:var(--text3)">2024</span>
+        </div>
+        <h3 class="h3">Rénovation complète T4 — Lens</h3>
+        <p style="font-size:.85rem;color:var(--text2);margin:.6rem 0">Appartement 85 m² en copropriété. Redistribution des pièces, isolation par l'intérieur, nouvelle SDB, cuisine équipée, menuiseries PVC.</p>
+        <div class="project-tags">
+          <span class="badge badge-green" style="font-size:.6rem">DPE E → C</span>
+          <span class="badge badge-blue" style="font-size:.6rem">85 m²</span>
+        </div>
+        <div class="project-metric"><span class="mono good">62 000 €</span><span style="color:var(--text3);font-size:.8rem">budget final</span></div>
+        <div class="progress" style="margin-top:.8rem"><div class="progress-bar" style="width:100%"></div></div>
+        <div style="font-size:.7rem;color:var(--text3);margin-top:.3rem">Mission terminée — 4 mois</div>
+      </div>
+      <div class="card project-card reveal">
+        <div class="project-header">
+          <span class="badge badge-green">Pro</span>
+          <span class="mono" style="font-size:.75rem;color:var(--text3)">2024</span>
+        </div>
+        <h3 class="h3">AMO réhabilitation 24 logements — Béthune</h3>
+        <p style="font-size:.85rem;color:var(--text2);margin:.6rem 0">Assistance au bailleur social pour la réhabilitation de 24 logements collectifs. Menuiseries, isolation, ventilation, parties communes.</p>
+        <div class="project-tags">
+          <span class="badge badge-green" style="font-size:.6rem">24 logements</span>
+          <span class="badge badge-warn" style="font-size:.6rem">Bassin minier</span>
+        </div>
+        <div class="project-metric"><span class="mono good">480 000 €</span><span style="color:var(--text3);font-size:.8rem">montant travaux</span></div>
+        <div class="progress" style="margin-top:.8rem"><div class="progress-bar" style="width:100%"></div></div>
+        <div style="font-size:.7rem;color:var(--text3);margin-top:.3rem">Mission terminée — 10 mois</div>
+      </div>
+      <div class="card project-card reveal">
+        <div class="project-header">
+          <span class="badge badge-warn">MOE</span>
+          <span class="mono" style="font-size:.75rem;color:var(--text3)">2025</span>
+        </div>
+        <h3 class="h3">Extension 40 m² + garage — Arras</h3>
+        <p style="font-size:.85rem;color:var(--text2);margin:.6rem 0">Maîtrise d'œuvre complète : plans, permis de construire, consultation entreprises, suivi chantier, réception.</p>
+        <div class="project-tags">
+          <span class="badge badge-blue" style="font-size:.6rem">Permis de construire</span>
+          <span class="badge badge-green" style="font-size:.6rem">RT 2020</span>
+        </div>
+        <div class="project-metric"><span class="mono good">95 000 €</span><span style="color:var(--text3);font-size:.8rem">budget final</span></div>
+        <div class="progress" style="margin-top:.8rem"><div class="progress-bar" style="width:75%;background:var(--warn)"></div></div>
+        <div style="font-size:.7rem;color:var(--text3);margin-top:.3rem">En cours — livraison T1 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== OFFRE DÉCOUVERTE ==================== -->
+<section>
+  <div class="wrap">
+    <div class="label" style="margin-bottom:.5rem">⬒ Offre de lancement</div>
+    <h2 class="h2">Visite-conseil</h2>
+    <p style="color:var(--text2);margin:.6rem 0 2rem;max-width:600px">Le meilleur investissement avant d'acheter ou de rénover.</p>
+    <div class="grid2" style="max-width:800px">
+      <div class="card price-card featured">
+        <div class="label" style="margin-bottom:.8rem;color:var(--accent2)">Visite-conseil sur site</div>
+        <div class="price-amount" style="color:var(--accent2)">180 <span class="price-unit">€ TTC</span></div>
+        <p style="font-size:.85rem;color:var(--text2);margin:1rem 0">≈ 1h30 sur place + rapport écrit</p>
+        <ul class="price-list">
+          <li>Diagnostic technique complet du bien</li>
+          <li>Identification des points d'alerte</li>
+          <li>Estimation chiffrée des travaux</li>
+          <li>3 scénarios : essentiel / confort / complet</li>
+          <li>Rapport écrit avec photos</li>
+          <li>Déduit si mission signée sous 3 mois</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary" style="width:100%;justify-content:center">Réserver ma visite →</a>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:1.2rem;justify-content:center">
+        <div>
+          <h4 style="font-weight:700;margin-bottom:.3rem">⬒ 100 % indépendant</h4>
+          <p style="font-size:.85rem;color:var(--text2)">Aucun lien commercial avec les entreprises de travaux. Notre seul client, c'est vous.</p>
+        </div>
+        <div>
+          <h4 style="font-weight:700;margin-bottom:.3rem">◈ Expérience de terrain</h4>
+          <p style="font-size:.85rem;color:var(--text2)">40 ans cumulés chez les majors du BTP (Vinci, Bouygues). On sait ce qu'on regarde.</p>
+        </div>
+        <div>
+          <h4 style="font-weight:700;margin-bottom:.3rem">⬡ Traçabilité écrite</h4>
+          <p style="font-size:.85rem;color:var(--text2)">Tout est documenté : rapport, photos, chiffrage. Pas de verbal, pas de surprise.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ÉCOSYSTÈME ==================== -->
+<section id="ecosysteme">
+  <div class="wrap">
+    <div class="label" style="margin-bottom:.5rem">◈ Écosystème</div>
+    <h2 class="h2">3 outils, 1 mission</h2>
+    <p style="color:var(--text2);margin:.6rem 0 2rem;max-width:600px">EXTRA Ingénierie s'appuie sur un écosystème digital complet pour piloter vos projets.</p>
+    <div class="grid3">
+      <div class="card eco-card reveal">
+        <div class="label" style="margin-bottom:.8rem;color:var(--accent2)">Plateforme</div>
+        <h3 class="h3" style="font-size:1.3rem;margin-bottom:.5rem">EXTRA<span style="color:var(--text3);font-weight:400"> Ingénierie</span></h3>
+        <p style="font-size:.85rem;color:var(--text2);margin-bottom:1rem">Le site que vous consultez. Conseil, devis, prise de contact, simulateur de coûts.</p>
+        <span class="badge badge-blue"><span class="dot dot-blue"></span>Vous êtes ici</span>
+      </div>
+      <div class="card eco-card eco-green reveal">
+        <div class="label" style="margin-bottom:.8rem;color:var(--good)">Immobilier</div>
+        <h3 class="h3" style="font-size:1.3rem;margin-bottom:.5rem">Extrélia<span style="color:var(--text3);font-weight:400"> Immo</span></h3>
+        <p style="font-size:.85rem;color:var(--text2);margin-bottom:1rem">Comparateur immobilier intelligent. Trouvez le bon bien, on s'occupe des travaux.</p>
+        <a href="https://jonaidinodias-glitch.github.io/Extrelia-immo/" target="_blank" class="btn btn-outline" style="font-size:.8rem;padding:.4rem .8rem">Voir la plateforme →</a>
+      </div>
+      <div class="card eco-card eco-warn reveal">
+        <div class="label" style="margin-bottom:.8rem;color:var(--warn)">Terrain</div>
+        <h3 class="h3" style="font-size:1.3rem;margin-bottom:.5rem">Field<span style="color:var(--text3);font-weight:400"> OS</span></h3>
+        <p style="font-size:.85rem;color:var(--text2);margin-bottom:1rem">Application terrain pour le suivi de chantier en temps réel. Photos GPS, tâches, rapports.</p>
+        <span class="badge badge-warn"><span class="dot dot-warn"></span>Réservé aux équipes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ZONE D'INTERVENTION ==================== -->
+<section>
+  <div class="wrap">
+    <div class="label" style="margin-bottom:.5rem">⬒ Couverture</div>
+    <h2 class="h2">Zone d'intervention</h2>
+    <p style="color:var(--text2);margin:.6rem 0 2rem;max-width:600px">Bassin minier, Pas-de-Calais, Nord — et au-delà sur demande pour les professionnels.</p>
+    <div class="card" style="max-width:700px">
+      <div style="display:flex;flex-wrap:wrap;gap:.3rem">
+        <span class="city-chip">📍 Lens <span class="km">QG</span></span>
+        <span class="city-chip">Liévin <span class="km">5 km</span></span>
+        <span class="city-chip">Hénin-Beaumont <span class="km">10 km</span></span>
+        <span class="city-chip">Béthune <span class="km">18 km</span></span>
+        <span class="city-chip">Bruay-la-Buissière <span class="km">22 km</span></span>
+        <span class="city-chip">Arras <span class="km">25 km</span></span>
+        <span class="city-chip">Douai <span class="km">28 km</span></span>
+        <span class="city-chip">Lille <span class="km">35 km</span></span>
+        <span class="city-chip">Valenciennes <span class="km">55 km</span></span>
+      </div>
+      <div style="margin-top:1rem;font-size:.8rem;color:var(--text3);border-top:1px solid var(--border);padding-top:.8rem">
+        Intervention au-delà de ce périmètre possible pour les professionnels et collectivités — nous contacter.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section id="faq">
+  <div class="wrap">
+    <div class="label" style="margin-bottom:.5rem">◈ Questions fréquentes</div>
+    <h2 class="h2">FAQ</h2>
+    <div class="card" style="max-width:700px;margin-top:1.5rem;padding:0">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Vous réalisez les travaux vous-mêmes ?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a">Non. EXTRA Ingénierie est 100 % indépendant des entreprises de travaux. Nous intervenons en conseil, chiffrage et pilotage — jamais en exécution. C'est la garantie d'un avis objectif sur les devis et la qualité des travaux.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Pouvez-vous m'accompagner pour visiter un bien avant achat ?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a">Oui, c'est une de nos missions principales. On visite le bien avec vous, on identifie les travaux à prévoir, on chiffre le budget réel et on vous donne un avis technique avant la signature du compromis.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Comment comparer les devis des entreprises ?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a">On analyse chaque devis ligne par ligne : cohérence technique, prix unitaires vs marché, postes manquants, surcoûts cachés. On vous remet un tableau comparatif et une recommandation argumentée.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Puis-je bénéficier d'aides pour mes travaux de rénovation ?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a">Selon votre situation (revenus, type de logement, nature des travaux), vous pouvez prétendre à MaPrimeRénov', les CEE, l'éco-PTZ ou des aides locales. On vous oriente vers les bons dispositifs et on peut constituer le dossier.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Faut-il un permis de construire ou une déclaration préalable ?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a">Ça dépend de la surface créée, de la nature des travaux et du PLU de votre commune. En dessous de 20 m² (ou 40 m² en zone urbaine avec PLU), une DP suffit. Au-delà, c'est un permis de construire. On monte le dossier pour vous.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Combien coûte un suivi de chantier ?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a">Les honoraires de suivi de chantier se situent généralement entre 5 % et 12 % du montant des travaux, selon la complexité et la durée. On établit un devis détaillé après la première visite.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Intervenez-vous sur des sinistres ou des litiges avec des entreprises ?</span><span class="faq-icon">+</span></div>
+        <div class="faq-a">Oui. On peut réaliser un constat technique, constituer un dossier avec photos et rapport, et vous accompagner dans vos démarches (mise en demeure, assurance, expert judiciaire si nécessaire).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section id="contact">
+  <div class="wrap">
+    <div class="label" style="margin-bottom:.5rem">⬒ Contact</div>
+    <h2 class="h2">Parlons de votre projet</h2>
+    <p style="color:var(--text2);margin:.6rem 0 2rem;max-width:600px">Remplissez le formulaire — réponse sous 24h.</p>
+    <div class="grid2" style="max-width:900px">
+      <div class="card" id="contactForm">
+        <form onsubmit="submitContact(event)">
+          <input type="text" name="_gotcha" style="display:none">
+          <div class="form-grid">
+            <div>
+              <label class="form-label">Nom et prénom *</label>
+              <input type="text" name="nom" required>
+            </div>
+            <div>
+              <label class="form-label">Téléphone *</label>
+              <input type="tel" name="telephone" required placeholder="06 12 34 56 78">
+            </div>
+            <div>
+              <label class="form-label">E-mail</label>
+              <input type="email" name="email" placeholder="votre@email.fr">
+            </div>
+            <div>
+              <label class="form-label">Commune du projet</label>
+              <input type="text" name="commune" placeholder="Ex : Lens, Béthune…">
+            </div>
+            <div>
+              <label class="form-label">Vous êtes</label>
+              <select name="profil">
+                <option value="particulier">Particulier</option>
+                <option value="pro">Professionnel / Collectivité</option>
+                <option value="moe">Maîtrise d'œuvre</option>
+                <option value="sinistre">Sinistre / Litige</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Type de demande</label>
+              <select name="demande">
+                <option value="visite-conseil">Visite-conseil (180 € TTC)</option>
+                <option value="expertise-achat">Expertise avant achat</option>
+                <option value="chiffrage">Chiffrage / Analyse de devis</option>
+                <option value="suivi-chantier">Suivi de chantier</option>
+                <option value="dp-pc">Déclaration préalable / Permis</option>
+                <option value="amo">AMO / MOE</option>
+                <option value="sinistre">Sinistre / Litige</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+            <div class="form-full">
+              <label class="form-label">Votre projet</label>
+              <textarea name="projet" rows="4" placeholder="Décrivez votre projet, le bien concerné, vos questions…"></textarea>
+            </div>
+            <div class="form-full">
+              <label style="display:flex;align-items:flex-start;gap:.5rem;font-size:.8rem;color:var(--text2);cursor:pointer">
+                <input type="checkbox" required style="width:auto;margin-top:3px">
+                J'accepte que mes données soient utilisées pour traiter ma demande. Aucune donnée n'est transmise à des tiers.
+              </label>
+            </div>
+            <div class="form-full">
+              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">⬒ Envoyer ma demande</button>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:1rem">
+          <div class="label" style="margin-bottom:.5rem">Téléphone</div>
+          <a href="tel:0649886105" style="font-size:1.2rem;font-weight:800;font-family:var(--mono)">06 49 88 61 05</a>
+          <div class="form-note">Du lundi au samedi, 8h — 19h</div>
+        </div>
+        <div class="card" style="margin-bottom:1rem">
+          <div class="label" style="margin-bottom:.5rem">Zone</div>
+          <div style="font-weight:700">Hauts-de-France</div>
+          <div style="font-size:.85rem;color:var(--text2)">Lens · Béthune · Arras · Douai · Lille</div>
+        </div>
+        <div class="card">
+          <div class="label" style="margin-bottom:.5rem">Réponse</div>
+          <div style="font-weight:700;display:flex;align-items:center;gap:.5rem"><span class="dot dot-green"></span>Sous 24h</div>
+          <div style="font-size:.85rem;color:var(--text2);margin-top:.3rem">Premier échange gratuit et sans engagement</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div style="font-weight:900;font-size:1.1rem;margin-bottom:.5rem"><span style="color:var(--accent2)">EXTRA</span> Ingénierie</div>
+        <p style="font-size:.8rem;color:var(--text3);line-height:1.6">Conseil, expertise et maîtrise d'œuvre en bâtiment. Hauts-de-France.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <a href="#missions">Missions</a>
+        <a href="#methode">Méthode</a>
+        <a href="#simulateur">Simulateur</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Écosystème</h4>
+        <a href="https://jonaidinodias-glitch.github.io/Extrelia-immo/" target="_blank">Extrélia Immo</a>
+        <a href="https://jonaidinodias-glitch.github.io/Ouvralys/" target="_blank">Ouvralys</a>
+        <a href="https://barberai.fr" target="_blank">BarberAI</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      Fait par Saïd — EXTRA Ingénierie © 2026 · Hébergé sur GitHub Pages ·
+      <a href="mentions-legales.html">Mentions légales</a> ·
+      <a href="confidentialite.html">Confidentialité</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== NAV ====================
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+function closeMenu(){document.getElementById('mobileMenu').classList.remove('open')}
+
+// ==================== FAQ ====================
+function toggleFaq(el){
+  const wasOpen=el.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!wasOpen)el.classList.add('open');
+}
+
+// ==================== TOAST ====================
+let toastTimer=null;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+// ==================== SIMULATEUR ====================
+const PRIX_M2={
+  'renovation-legere':{min:400,max:700,label:'Rénovation légère'},
+  'renovation-complete':{min:800,max:1300,label:'Rénovation complète'},
+  'renovation-lourde':{min:1300,max:2000,label:'Rénovation lourde'},
+  'extension':{min:1500,max:2500,label:'Extension'},
+  'amenagement-combles':{min:800,max:1500,label:'Combles'},
+  'sdb':{min:0,max:0,label:'Salle de bain',forfaitMin:5000,forfaitMax:15000},
+  'cuisine':{min:0,max:0,label:'Cuisine',forfaitMin:6000,forfaitMax:25000}
+};
+const DPE_MULT={A:0.9,B:0.95,C:1.0,D:1.05,E:1.12,F:1.2,G:1.3};
+const VILLE_MULT={lens:0.95,bethune:0.92,arras:1.0,douai:0.94,lille:1.1,lievin:0.9,henin:0.93,bruay:0.88,valenciennes:0.96};
+
+function simulate(){
+  const type=document.getElementById('simType').value;
+  const surface=parseInt(document.getElementById('simSurface').value)||80;
+  const dpe=document.getElementById('simDpe').value;
+  const ville=document.getElementById('simVille').value;
+  const p=PRIX_M2[type];
+  const dm=DPE_MULT[dpe]||1;
+  const vm=VILLE_MULT[ville]||1;
+  let minTotal,maxTotal;
+  if(p.forfaitMin){
+    minTotal=Math.round(p.forfaitMin*dm*vm);
+    maxTotal=Math.round(p.forfaitMax*dm*vm);
+  }else{
+    minTotal=Math.round(p.min*surface*dm*vm);
+    maxTotal=Math.round(p.max*surface*dm*vm);
+  }
+  const avg=Math.round((minTotal+maxTotal)/2);
+  document.getElementById('simPrice').textContent=avg.toLocaleString('fr-FR')+' €';
+  document.getElementById('simRange').textContent='Fourchette : '+minTotal.toLocaleString('fr-FR')+' € — '+maxTotal.toLocaleString('fr-FR')+' €';
+  document.getElementById('simBadgeType').textContent=p.label;
+  document.getElementById('simBadgeSurface').textContent=p.forfaitMin?'Forfait':'×'+surface+' m²';
+  document.getElementById('simResult').style.display='block';
+}
+
+// ==================== CONTACT ====================
+function submitContact(e){
+  e.preventDefault();
+  const form=e.target;
+  const data=new FormData(form);
+  // Build mailto
+  const nom=data.get('nom');
+  const tel=data.get('telephone');
+  const email=data.get('email')||'';
+  const commune=data.get('commune')||'';
+  const profil=data.get('profil');
+  const demande=data.get('demande');
+  const projet=data.get('projet')||'';
+  const subject=encodeURIComponent('EXTRA Ingénierie — '+demande+' — '+nom);
+  const body=encodeURIComponent(
+    'Nom : '+nom+'\n'+
+    'Téléphone : '+tel+'\n'+
+    'Email : '+email+'\n'+
+    'Commune : '+commune+'\n'+
+    'Profil : '+profil+'\n'+
+    'Demande : '+demande+'\n\n'+
+    'Projet :\n'+projet
+  );
+  window.location.href='mailto:contact@extra-ingenierie.fr?subject='+subject+'&body='+body;
+  // Show success
+  document.getElementById('contactForm').innerHTML=
+    '<div class="form-success">'+
+    '<h3>✓ Demande envoyée</h3>'+
+    '<p style="color:var(--text2);font-size:.9rem">Votre messagerie s\'est ouverte avec votre demande pré-remplie. Envoyez le mail et nous vous répondrons sous 24h.</p>'+
+    '</div>';
+  toast('Demande préparée — envoyez le mail');
+}
+
+// ==================== ANIMATED COUNTERS ====================
+function animateCounters(){
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const target=parseInt(el.dataset.count);
+    const dur=1200;
+    const start=performance.now();
+    function tick(now){
+      const p=Math.min((now-start)/dur,1);
+      const ease=1-Math.pow(1-p,3);
+      el.textContent=Math.round(target*ease);
+      if(p<1)requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}
+
+// ==================== SCROLL REVEAL ====================
+function initReveal(){
+  const obs=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+  },{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+}
+
+// ==================== INIT ====================
+document.addEventListener('DOMContentLoaded',()=>{
+  animateCounters();
+  initReveal();
+});
+
+// Close mobile menu on outside click
+document.addEventListener('click',e=>{
+  const menu=document.getElementById('mobileMenu');
+  if(menu.classList.contains('open')&&!menu.contains(e.target)&&!e.target.closest('.nav-toggle')){
+    closeMenu();
+  }
+});
+</script>
+</body>
+</html>
