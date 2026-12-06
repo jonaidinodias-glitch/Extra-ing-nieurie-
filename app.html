@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
+.mtop{display:none}
 /* EXTRA Field OS — application terrain · conçu et développé par Saïd OUFQIR */
 :root{--ink:#0B1A2A;--gold:#B8952C;--gold2:#E3CB86;--bg:#0E1824;--panel:#152232;--panel2:#1B2B3F;--line:#243447;--text:#E6EDF5;--muted:#8DA0B3;--green:#3FB27F;--red:#E06C6C;--mono:'IBM Plex Mono',ui-monospace,monospace}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
@@ -59,7 +60,15 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font
 .qrbox{background:#fff;padding:14px;display:inline-block;border-radius:8px}.qrbox img,.qrbox canvas{display:block}
 .mbar{display:none}
 #print{display:none}
-@media(max-width:860px){.shell{grid-template-columns:1fr}.side{display:none}.mbar{display:flex;position:sticky;top:0;z-index:30;background:var(--ink);border-bottom:1px solid var(--line);overflow-x:auto;padding:max(6px,env(safe-area-inset-top)) 6px 6px;gap:4px}.mbar button{background:0;border:0;color:var(--muted);padding:9px 11px;font-weight:600;white-space:nowrap;border-radius:6px}.mbar button.on{background:var(--panel);color:var(--text)}.g2,.g3,.g4{grid-template-columns:1fr}}
+@media(max-width:860px){.shell{grid-template-columns:1fr}.side{display:none}
+.mtop{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:30;background:var(--ink);border-bottom:1px solid var(--line);padding:max(10px,env(safe-area-inset-top)) 16px 10px}
+.mbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--ink);border-top:1px solid var(--line);padding:6px 4px max(6px,env(safe-area-inset-bottom))}
+.mbar button{background:0;border:0;color:var(--muted);padding:6px 2px;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:8px;min-height:52px}
+.mbar button i{font-style:normal;font-size:21px;line-height:1}.mbar button.on{color:var(--gold2);background:var(--panel)}
+.main{padding-bottom:110px}.g2,.g3{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.kpi{font-size:21px}}
+.more{position:fixed;inset:0;z-index:45;background:rgba(5,10,18,.7);display:none;align-items:flex-end}.more.on{display:flex}
+.more .sheet{background:var(--panel);border-top:1px solid var(--line);border-radius:16px 16px 0 0;width:100%;padding:16px 14px max(90px,calc(80px + env(safe-area-inset-bottom)));display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.more .sheet button{background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:14px 6px;font-weight:600;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:6px}.more .sheet button i{font-style:normal;font-size:24px}
 @media print{body{background:#fff;color:#000}.shell,.mbar,#toast{display:none!important}#print{display:block!important;padding:0;font-size:12pt}@page{size:A4;margin:14mm}}
 .pr h1{font-size:20pt;color:#0B1A2A}.pr .hd{display:flex;justify-content:space-between;border-bottom:3px solid #B8952C;padding-bottom:8px;margin-bottom:14px}.pr table{border-collapse:collapse;width:100%;margin:8px 0}.pr th{background:#0B1A2A;color:#fff;padding:5px 7px;text-align:left;font-size:10pt}.pr td{border-bottom:1px solid #ccc;padding:5px 7px;font-size:10pt}.pr .num{text-align:right}.pr h2{font-size:13pt;margin:14px 0 6px;color:#0B1A2A}.pr .ft{margin-top:20px;font-size:9pt;color:#555;border-top:1px solid #ccc;padding-top:6px}.pr img{width:31%;margin:1%;display:inline-block;vertical-align:top}
 /* portail client */
@@ -67,7 +76,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font
 </style>
 </head>
 <body>
-<div class="mbar" id="mbar"></div>
+<div class="mtop"><div class="logo" style="padding:0">EXTR<span>A</span><small>FIELD OS</small></div></div><div class="mbar" id="mbar"></div><div class="more" id="more"><div class="sheet" id="moreSheet"></div></div>
 <div class="shell" id="shell">
  <aside class="side"><div class="logo">EXTR<span>A</span><small>FIELD OS</small></div><nav id="nav"></nav><div class="foot">Propriété EXTRA · usage réservé<br>Conçu et développé par Saïd OUFQIR</div></aside>
  <main class="main" id="main"></main>
@@ -114,7 +123,12 @@ const valeur=c=>{const o=c.devis.opts.find(x=>x.k===(c.devis.choix||c.devis.reco
 /* ---- navigation ---- */
 const VIEWS=[['home','⌂ Accueil'],['clients','👥 Clients'],['dossier','📁 Dossier'],['visite','📷 Visite terrain'],['devis','💶 Devis'],['arts','🔧 Artisans'],['plu','🗺 PLU / Cadastre'],['qr','▣ Portail QR'],['affaires','📈 Affaires'],['set','⚙ Réglages']];
 function go(v){S.view=v;save();render();scrollTo(0,0)}
-function render(){const nb=VIEWS.map(([k,n])=>`<button data-v="${k}" class="${S.view===k?'on':''}">${n}</button>`).join('');$('nav').innerHTML=nb;$('mbar').innerHTML=nb;
+const MOB=[['home','⌂','Accueil'],['clients','👥','Clients'],['visite','📷','Visite'],['devis','💶','Devis']];
+const MORE=[['dossier','📁','Dossier'],['qr','▣','Portail QR'],['affaires','📈','Affaires'],['arts','🔧','Artisans'],['plu','🗺','PLU'],['set','⚙','Réglages']];
+function render(){$('nav').innerHTML=VIEWS.map(([k,n])=>`<button data-v="${k}" class="${S.view===k?'on':''}">${n}</button>`).join('');
+ const inMore=MORE.some(m=>m[0]===S.view);
+ $('mbar').innerHTML=MOB.map(([k,i,n])=>`<button data-v="${k}" class="${S.view===k?'on':''}"><i>${i}</i>${n}</button>`).join('')+`<button data-a="more" class="${inMore?'on':''}"><i>☰</i>Plus</button>`;
+ $('moreSheet').innerHTML=MORE.map(([k,i,n])=>`<button data-v="${k}"><i>${i}</i>${n}</button>`).join('');$('more').classList.remove('on');
  const f={home:vHome,clients:vClients,dossier:vDossier,visite:vVisite,devis:vDevis,arts:vArts,plu:vPlu,qr:vQr,affaires:vAff,set:vSet}[S.view]||vHome;
  $('main').innerHTML=(S.demo?`<div class="ex"><span>Données d'exemple : remplacez-les par vos dossiers.</span><button class="btn s" data-a="clearDemo">Vider l'exemple</button></div>`:'')+f();
  if(S.view==='qr')drawQr()}
@@ -235,10 +249,10 @@ function addPhotos(files){const c=C();if(!c)return;let n=files.length;[...files]
  c.photos.push({id:uid(),data:cv.toDataURL('image/jpeg',.6),leg:'',date:today()});if(!--n){if(!save())c.photos.pop();render()}};img.src=r.result};r.readAsDataURL(f)})}
 
 /* ---- événements ---- */
-document.addEventListener('click',e=>{const v=e.target.closest('[data-v]');if(v){go(v.dataset.v);return}
+document.addEventListener('click',e=>{if(e.target.id==='more'){$('more').classList.remove('on');return}const v=e.target.closest('[data-v]');if(v){go(v.dataset.v);return}
  const o=e.target.closest('[data-open]');if(o&&!e.target.closest('select')){S.cur=o.dataset.open;go('dossier');return}
  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,c=C();
- const A={newClient:()=>{const n={id:uid(),ref:'DOS-'+new Date().getFullYear()+'-'+String(Math.floor(1000+Math.random()*8999)),nom:'Nouveau client',prenom:'',type:'Particulier',adr:'',ville:'',tel:'',mail:'',cad:'',statut:'Prospect',visite:'',demande:'',budget:'',zones:'',notes:'',packs:[],photos:[],created:today(),devis:{tva:10,reco:'B',choix:'',opts:['A','B','C'].map((k,i)=>({k,nom:['Standard','Confort','Premium'][i],desc:'',lines:[{lib:'',q:1,u:'ens',pu:0}]}))}};S.clients.unshift(n);S.cur=n.id;go('dossier')},
+ const A={more:()=>$('more').classList.toggle('on'),newClient:()=>{const n={id:uid(),ref:'DOS-'+new Date().getFullYear()+'-'+String(Math.floor(1000+Math.random()*8999)),nom:'Nouveau client',prenom:'',type:'Particulier',adr:'',ville:'',tel:'',mail:'',cad:'',statut:'Prospect',visite:'',demande:'',budget:'',zones:'',notes:'',packs:[],photos:[],created:today(),devis:{tva:10,reco:'B',choix:'',opts:['A','B','C'].map((k,i)=>({k,nom:['Standard','Confort','Premium'][i],desc:'',lines:[{lib:'',q:1,u:'ens',pu:0}]}))}};S.clients.unshift(n);S.cur=n.id;go('dossier')},
   delClient:()=>{if(!confirm('Supprimer ce dossier ?'))return;S.clients=S.clients.filter(x=>x.id!==S.cur);S.cur=null;go('clients')},
   clearDemo:()=>{if(!confirm('Vider les données d\'exemple ?'))return;S.clients=[];S.arts=[];S.demo=false;S.cur=null;go('home')},
   reco:()=>{c.devis.reco=b.dataset.k;save();render()},choix:()=>{c.devis.choix=c.devis.choix===b.dataset.k?'':b.dataset.k;if(c.devis.choix&&!signedStat(c.statut))c.statut='Signé';save();render();toast(c.devis.choix?'Option '+b.dataset.k+' retenue · dossier passé en Signé':'Choix retiré')},
