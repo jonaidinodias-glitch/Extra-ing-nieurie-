@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXTRA Lab · Mission Control chantier</title>
+<meta name="description" content="EXTRA Lab : séquenceur de chantier avec calcul du chemin critique et radar de visite avant achat. Outils interactifs d'EXTRA Ingénierie.">
+<meta name="theme-color" content="#030407">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300..800&family=Archivo:wdth,wght@62..125,500..800&display=swap" rel="stylesheet">
+<style>
+:root{--void:#030407;--panel:#080C12;--line:#16202B;--line2:#22303F;--txt:#D6E2EC;--dim:#6E8293;--sig:#E8B931;--cyan:#5FD4E8;--red:#FF5A4E;--ok:#53D39A}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--void);color:var(--txt);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+a{color:var(--cyan)}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.shell{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:18px}
+header{display:flex;align-items:center;gap:16px;padding:10px 0 18px;border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.brand{font-family:Archivo,sans-serif;font-weight:800;font-stretch:125%;font-size:22px;letter-spacing:.04em;color:#fff;text-decoration:none}
+.brand small{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:12px;color:var(--sig);margin-left:10px;letter-spacing:.1em}
+.sys{margin-left:auto;display:flex;gap:18px;font-size:12px;color:var(--dim);flex-wrap:wrap}
+.sys b{color:var(--txt);font-weight:600}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:6px;box-shadow:0 0 8px var(--ok);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero{padding:42px 0 30px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end}
+.hero h1{font-family:Archivo,sans-serif;font-stretch:115%;font-weight:800;font-size:clamp(30px,4.4vw,56px);line-height:1.02;color:#fff}
+.hero p{color:var(--dim);max-width:60ch;margin-top:14px}
+.tele{border:1px solid var(--line2);background:rgba(8,12,18,.8);padding:14px 16px;font-size:12px}
+.tele div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--line)}
+.tele div:last-child{border:0}
+.tele span:last-child{color:var(--txt)}
+.mods{display:flex;gap:0;border:1px solid var(--line2);width:max-content;max-width:100%;margin-bottom:16px;flex-wrap:wrap}
+.mods button{background:transparent;border:0;color:var(--dim);font:inherit;padding:10px 18px;cursor:pointer;border-right:1px solid var(--line2)}
+.mods button:last-child{border-right:0}
+.mods button[aria-selected=true]{background:var(--sig);color:#030407;font-weight:700}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:16px;align-items:start}
+.pane{border:1px solid var(--line2);background:rgba(8,12,18,.88);position:relative}
+.pane::before,.pane::after{content:"";position:absolute;width:12px;height:12px;border-color:var(--sig);border-style:solid}
+.pane::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.pane::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line2);font-size:12px;color:var(--dim)}
+.ph b{color:var(--txt);font-weight:600}
+.pb{padding:14px}
+.task{display:grid;grid-template-columns:1fr 62px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.task label{font-size:12.5px;color:var(--txt);display:flex;gap:8px;align-items:center}
+.task label i{font-style:normal;color:var(--dim);font-size:11px;width:22px}
+.task.crit label{color:var(--sig)}
+input[type=number],input[type=date],select{width:100%;background:#03060A;border:1px solid var(--line2);color:var(--txt);font:inherit;font-size:13px;padding:6px 7px}
+input[type=range]{width:100%;accent-color:var(--sig)}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line2)}
+.kv div{padding:12px 14px;border-right:1px solid var(--line2)}
+.kv div:last-child{border-right:0}
+.kv small{display:block;color:var(--dim);font-size:11px}
+.kv strong{font-size:22px;color:#fff;font-weight:700}
+.kv strong.sig{color:var(--sig)}
+canvas.gantt{display:block;width:100%;min-width:720px;height:auto}
+.legend{display:flex;gap:18px;padding:10px 14px;font-size:11.5px;color:var(--dim);border-top:1px solid var(--line2);flex-wrap:wrap}
+.legend i{display:inline-block;width:18px;height:6px;margin-right:6px;vertical-align:middle}
+.btn{background:transparent;border:1px solid var(--sig);color:var(--sig);font:inherit;padding:8px 14px;cursor:pointer}
+.btn:hover{background:var(--sig);color:#030407}
+.btn.solid{background:var(--sig);color:#030407;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.note{font-size:11.5px;color:var(--dim);margin-top:10px}
+.chk{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.chk span{font-size:12.5px}
+.seg{display:flex;border:1px solid var(--line2)}
+.seg button{background:transparent;border:0;color:var(--dim);font:inherit;font-size:11px;padding:5px 9px;cursor:pointer;border-right:1px solid var(--line2)}
+.seg button:last-child{border-right:0}
+.seg button.on[data-v="0"]{background:var(--ok);color:#030407}
+.seg button.on[data-v="1"]{background:var(--sig);color:#030407}
+.seg button.on[data-v="2"]{background:var(--red);color:#030407}
+.radarwrap{display:grid;grid-template-columns:1fr 1fr;gap:0}
+canvas.radar{display:block;width:100%;height:auto;border-right:1px solid var(--line2)}
+.verdict{padding:16px}
+.verdict h3{font-family:Archivo,sans-serif;font-stretch:112%;font-size:26px;color:#fff;margin:6px 0 10px}
+.verdict ul{list-style:none;font-size:12.5px}
+.verdict li{padding:6px 0;border-bottom:1px dashed var(--line)}
+.verdict li b{color:var(--sig);font-weight:600}
+.cta{margin-top:26px;border:1px solid var(--line2);padding:22px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:rgba(8,12,18,.88)}
+.cta p{color:var(--dim)}
+.cta strong{font-family:Archivo,sans-serif;font-stretch:115%;font-size:22px;color:#fff;display:block}
+footer{padding:28px 0 10px;color:var(--dim);font-size:11.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+[hidden]{display:none!important}
+@media (max-width:980px){.grid,.hero,.radarwrap{grid-template-columns:1fr}.kv{grid-template-columns:repeat(2,1fr)}.kv div:nth-child(2){border-right:0}.kv div:nth-child(-n+2){border-bottom:1px solid var(--line2)}canvas.radar{border-right:0;border-bottom:1px solid var(--line2)}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="shell">
+<header>
+  <a class="brand" href="index.html">EXTRA<small>LAB · MISSION CONTROL</small></a>
+  <div class="sys">
+    <span><i class="dot"></i>Système <b>en ligne</b></span>
+    <span>Rendu <b id="fps">—</b> img/s</span>
+    <span>Heure <b id="clock">—</b></span>
+    <span><a href="index.html">Retour au site</a></span>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Le chantier, piloté comme une mission.</h1>
+    <p>Deux outils de notre méthode, en accès libre. Le séquenceur calcule le chemin critique d'une rénovation et montre l'effet d'un retard. Le radar trie les défauts d'un bien avant achat. Rien n'est enregistré : tout tourne dans votre navigateur.</p>
+  </div>
+  <div class="tele" aria-label="Télémétrie du projet">
+    <div><span>Durée du chantier</span><span id="t-dur">—</span></div>
+    <div><span>Lots sur le chemin critique</span><span id="t-crit">—</span></div>
+    <div><span>Fin prévue</span><span id="t-end">—</span></div>
+    <div><span>Indice de risque pré-achat</span><span id="t-risk">—</span></div>
+  </div>
+</section>
+
+<div class="mods" role="tablist">
+  <button role="tab" aria-selected="true" aria-controls="m-seq" id="tab-seq">Séquenceur de chantier</button>
+  <button role="tab" aria-selected="false" aria-controls="m-rad" id="tab-rad">Radar avant achat</button>
+</div>
+
+<!-- MODULE 1 : séquenceur, méthode du chemin critique -->
+<section id="m-seq" role="tabpanel" aria-labelledby="tab-seq">
+  <div class="grid">
+    <div class="pane">
+      <div class="ph"><b>Lots et durées</b><span>jours ouvrés</span></div>
+      <div class="pb">
+        <div class="row" style="margin-bottom:10px">
+          <div style="flex:1"><label for="start" class="note" style="margin:0 0 4px;display:block">Démarrage</label><input type="date" id="start"></div>
+          <div style="flex:1"><label for="preset" class="note" style="margin:0 0 4px;display:block">Projet type</label>
+            <select id="preset"><option value="maison">Rénovation maison 90 m²</option><option value="sdb">Salle de bains complète</option><option value="appart">Rafraîchissement appartement</option></select></div>
+        </div>
+        <div id="tasks"></div>
+        <div style="margin-top:14px">
+          <label for="aleaTask" class="note" style="margin:0 0 4px;display:block">Simuler un retard sur un lot</label>
+          <div class="row"><select id="aleaTask" style="flex:1"></select></div>
+          <div class="row" style="margin-top:8px"><input type="range" id="aleaDays" min="0" max="15" value="0" aria-label="Jours de retard"><span id="aleaVal" style="min-width:58px;text-align:right">+0 j</span></div>
+        </div>
+        <p class="note">Calcul : méthode du chemin critique (dates au plus tôt, au plus tard, marges). Un lot critique n'a aucune marge : son retard décale la fin du chantier.</p>
+      </div>
+    </div>
+    <div class="pane">
+      <div class="kv">
+        <div><small>Durée totale</small><strong id="k-dur">—</strong></div>
+        <div><small>Fin prévue</small><strong id="k-end">—</strong></div>
+        <div><small>Impact du retard</small><strong id="k-imp" class="sig">—</strong></div>
+        <div><small>Lots critiques</small><strong id="k-crit">—</strong></div>
+      </div>
+      <div style="overflow-x:auto"><canvas class="gantt" id="gantt" width="960" height="460" role="img" aria-label="Planning du chantier avec chemin critique"></canvas></div>
+      <div class="legend"><span><i style="background:var(--sig)"></i>Chemin critique</span><span><i style="background:var(--cyan)"></i>Lot avec marge</span><span><i style="background:repeating-linear-gradient(90deg,#22303F 0 4px,transparent 4px 7px)"></i>Marge disponible</span><span><i style="background:var(--red)"></i>Retard simulé</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 2 : radar avant achat -->
+<section id="m-rad" role="tabpanel" aria-labelledby="tab-rad" hidden>
+  <div class="grid">
+    <div class="pane">
+      <div class="ph"><b>Constats de visite</b><span>OK · doute · défaut</span></div>
+      <div class="pb" id="checks"></div>
+    </div>
+    <div class="pane">
+      <div class="radarwrap">
+        <canvas class="radar" id="radar" width="520" height="520" role="img" aria-label="Radar des risques par famille"></canvas>
+        <div class="verdict" id="verdict"></div>
+      </div>
+    </div>
+  </div>
+  <p class="note">Le radar classe vos observations, il ne remplace pas une visite. Les points en doute ou en défaut se vérifient sur place avec un professionnel.</p>
+</section>
+
+<div class="cta">
+  <div><strong>Un vrai chantier à séquencer, un bien à vérifier ?</strong><p>Visite-conseil 180 €, rappel sous 48 h ouvrées.</p></div>
+  <div class="row"><a class="btn solid" href="tel:+33649886105">06 49 88 61 05</a><a class="btn" href="index.html#contact">Écrire à EXTRA</a></div>
+</div>
+
+<footer><span>EXTRA Lab · EXTRA Ingénierie</span><span>Fait par Saïd</span></footer>
+</div>
+
+<script>
+"use strict";
+/* ========= Fond télémétrique animé (canvas, 60 img/s, pause hors écran) ========= */
+const bg=document.getElementById('bg'),bx=bg.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,DPR=Math.min(2,devicePixelRatio||1);
+function rs(){W=innerWidth;H=innerHeight;bg.width=W*DPR;bg.height=H*DPR;bg.style.width=W+'px';bg.style.height=H+'px';bx.setTransform(DPR,0,0,DPR,0,0);}
+rs();addEventListener('resize',rs);
+let mx=W/2,my=H/3;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+let last=performance.now(),acc=0,frames=0;
+function drawBg(t){
+  bx.clearRect(0,0,W,H);
+  const s=40;bx.lineWidth=1;
+  for(let x=0;x<W;x+=s){const d=Math.abs(x-mx);bx.strokeStyle=`rgba(95,212,232,${0.035+Math.max(0,0.09-d/4000)})`;bx.beginPath();bx.moveTo(x+.5,0);bx.lineTo(x+.5,H);bx.stroke();}
+  for(let y=0;y<H;y+=s){const d=Math.abs(y-my);bx.strokeStyle=`rgba(95,212,232,${0.035+Math.max(0,0.09-d/4000)})`;bx.beginPath();bx.moveTo(0,y+.5);bx.lineTo(W,y+.5);bx.stroke();}
+  // ligne de balayage
+  const sy=(t/22)%(H+200)-100;const g=bx.createLinearGradient(0,sy-60,0,sy);g.addColorStop(0,'rgba(232,185,49,0)');g.addColorStop(1,'rgba(232,185,49,0.05)');bx.fillStyle=g;bx.fillRect(0,sy-60,W,60);
+  // réticule
+  bx.strokeStyle='rgba(232,185,49,.35)';bx.beginPath();bx.arc(mx,my,18,0,Math.PI*2);bx.moveTo(mx-30,my);bx.lineTo(mx-22,my);bx.moveTo(mx+22,my);bx.lineTo(mx+30,my);bx.moveTo(mx,my-30);bx.lineTo(mx,my-22);bx.moveTo(mx,my+22);bx.lineTo(mx,my+30);bx.stroke();
+  bx.fillStyle='rgba(110,130,147,.7)';bx.font='10px JetBrains Mono, monospace';bx.fillText(`X ${String(Math.round(mx)).padStart(4,'0')}  Y ${String(Math.round(my)).padStart(4,'0')}`,mx+26,my-24);
+}
+function loop(t){
+  const dt=t-last;last=t;acc+=dt;frames++;
+  if(acc>=500){document.getElementById('fps').textContent=Math.round(frames*1000/acc);acc=0;frames=0;}
+  if(!document.hidden) drawBg(t);
+  requestAnimationFrame(loop);
+}
+if(reduce){drawBg(0);document.getElementById('fps').textContent='fixe';}else requestAnimationFrame(loop);
+setInterval(()=>{document.getElementById('clock').textContent=new Date().toLocaleTimeString('fr-FR')},1000);
+
+/* ========= Onglets ========= */
+const tabs=[...document.querySelectorAll('[role=tab]')];
+tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(t.id==='tab-rad')drawRadar();else drawGantt();}));
+
+/* ========= Module 1 : méthode du chemin critique ========= */
+const PRESETS={
+ maison:[
+  {id:'cur',n:'Curage et démolition',d:5,p:[]},
+  {id:'gro',n:'Gros œuvre, ouvertures',d:8,p:['cur']},
+  {id:'toi',n:'Couverture',d:6,p:['cur']},
+  {id:'men',n:'Menuiseries extérieures',d:3,p:['gro']},
+  {id:'ele',n:'Électricité (passage)',d:6,p:['gro']},
+  {id:'plo',n:'Plomberie (réseaux)',d:5,p:['gro']},
+  {id:'iso',n:'Isolation, cloisons, plâtrerie',d:12,p:['men','ele','plo','toi']},
+  {id:'chp',n:'Chape et carrelage',d:7,p:['iso']},
+  {id:'pei',n:'Peinture',d:8,p:['chp']},
+  {id:'fin',n:'Équipements, finitions',d:4,p:['pei']},
+  {id:'rec',n:'Réception',d:1,p:['fin']}],
+ sdb:[
+  {id:'dep',n:'Dépose de l\'existant',d:2,p:[]},
+  {id:'plo',n:'Plomberie, évacuations',d:2,p:['dep']},
+  {id:'ele',n:'Électricité, ventilation',d:1,p:['dep']},
+  {id:'clo',n:'Cloisons, receveur',d:2,p:['plo','ele']},
+  {id:'spec',n:'Étanchéité sous carrelage',d:1,p:['clo']},
+  {id:'car',n:'Faïence et sol',d:4,p:['spec']},
+  {id:'equ',n:'Pose des équipements',d:2,p:['car']},
+  {id:'rec',n:'Réception',d:1,p:['equ']}],
+ appart:[
+  {id:'pro',n:'Protection, préparation',d:1,p:[]},
+  {id:'ele',n:'Mise à jour électrique',d:3,p:['pro']},
+  {id:'enduit',n:'Enduits, ponçage',d:4,p:['pro']},
+  {id:'sol',n:'Sols souples',d:3,p:['enduit','ele']},
+  {id:'pei',n:'Peinture',d:5,p:['enduit']},
+  {id:'fin',n:'Finitions, nettoyage',d:2,p:['sol','pei']},
+  {id:'rec',n:'Réception',d:1,p:['fin']}]
+};
+let T=[],alea={id:'',days:0};
+const startEl=document.getElementById('start');
+startEl.value=nextMonday();
+function nextMonday(){const d=new Date();d.setDate(d.getDate()+((8-d.getDay())%7||7));return d.toISOString().slice(0,10);}
+function addWorkDays(iso,n){const d=new Date(iso+'T12:00');let k=0;while(k<n){d.setDate(d.getDate()+1);const w=d.getDay();if(w!==0&&w!==6)k++;}return d;}
+function cpm(tasks){
+  // tri topologique (Kahn), puis passes avant/arrière
+  const by=Object.fromEntries(tasks.map(t=>[t.id,t])),indeg={},succ={};
+  tasks.forEach(t=>{indeg[t.id]=t.p.length;succ[t.id]=[];});
+  tasks.forEach(t=>t.p.forEach(p=>succ[p].push(t.id)));
+  const q=tasks.filter(t=>!t.p.length).map(t=>t.id),order=[];
+  while(q.length){const id=q.shift();order.push(id);succ[id].forEach(s=>{if(--indeg[s]===0)q.push(s)});}
+  if(order.length!==tasks.length) throw new Error('Dépendance circulaire');
+  const R={};
+  order.forEach(id=>{const t=by[id],dur=t.d+(alea.id===id?alea.days:0);const es=t.p.length?Math.max(...t.p.map(p=>R[p].ef)):0;R[id]={es,ef:es+dur,dur};});
+  const end=Math.max(...order.map(id=>R[id].ef));
+  [...order].reverse().forEach(id=>{const lf=succ[id].length?Math.min(...succ[id].map(s=>R[s].ls)):end;R[id].lf=lf;R[id].ls=lf-R[id].dur;R[id].fl=R[id].ls-R[id].es;R[id].crit=R[id].fl===0;});
+  return {R,end,order};
+}
+function baseEnd(){const save=alea.days;alea.days=0;const e=cpm(T).end;alea.days=save;return e;}
+function renderTasks(res){
+  const box=document.getElementById('tasks');
+  box.innerHTML=T.map((t,i)=>`<div class="task ${res.R[t.id].crit?'crit':''}"><label for="d-${t.id}"><i>${String(i+1).padStart(2,'0')}</i>${t.n}</label><input type="number" min="1" max="60" id="d-${t.id}" data-id="${t.id}" value="${t.d}"></div>`).join('');
+  box.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{const t=T.find(x=>x.id===inp.dataset.id);t.d=Math.max(1,Math.min(60,parseInt(inp.value)||1));update(false);}));
+  const sel=document.getElementById('aleaTask');
+  sel.innerHTML='<option value="">Aucun retard</option>'+T.map(t=>`<option value="${t.id}" ${alea.id===t.id?'selected':''}>${t.n}</option>`).join('');
+}
+let anim=0,res=null;
+function update(full){
+  try{res=cpm(T);}catch(e){return;}
+  if(full)renderTasks(res);else document.querySelectorAll('#tasks .task').forEach((row,i)=>row.classList.toggle('crit',res.R[T[i].id].crit));
+  const crit=T.filter(t=>res.R[t.id].crit).length,be=baseEnd(),imp=res.end-be;
+  const endDate=addWorkDays(startEl.value,res.end).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'});
+  setTxt('k-dur',res.end+' j');setTxt('k-end',endDate);setTxt('k-crit',crit+' / '+T.length);
+  setTxt('k-imp',alea.id&&alea.days?(imp>0?'+'+imp+' j':'absorbé'):'—');
+  setTxt('t-dur',res.end+' jours ouvrés');setTxt('t-crit',crit+' sur '+T.length);setTxt('t-end',endDate);
+  anim=performance.now();requestAnimationFrame(drawGanttAnim);
+}
+function setTxt(id,v){document.getElementById(id).textContent=v;}
+const gc=document.getElementById('gantt'),gx=gc.getContext('2d');
+function drawGanttAnim(t){const p=reduce?1:Math.min(1,(t-anim)/600);drawGantt(p);if(p<1)requestAnimationFrame(drawGanttAnim);}
+function drawGantt(p=1){
+  if(!res)return;
+  const w=gc.width,h=gc.height,L=200,Rm=20,top=34,rowH=Math.min(36,(h-top-20)/T.length);
+  const ease=1-Math.pow(1-p,3),scale=(w-L-Rm)/Math.max(1,res.end);
+  gx.clearRect(0,0,w,h);gx.font='12px JetBrains Mono, monospace';
+  // graduations par semaine
+  for(let d=0;d<=res.end;d+=5){const x=L+d*scale;gx.strokeStyle='#16202B';gx.beginPath();gx.moveTo(x+.5,top-8);gx.lineTo(x+.5,h-10);gx.stroke();gx.fillStyle='#6E8293';gx.fillText('S'+(d/5+1),x+4,top-14);}
+  T.forEach((t,i)=>{
+    const r=res.R[t.id],y=top+i*rowH,bh=rowH*0.5,yb=y+(rowH-bh)/2;
+    gx.fillStyle=r.crit?'#E8B931':'#D6E2EC';gx.fillText(t.n.length>24?t.n.slice(0,23)+'…':t.n,8,yb+bh-2);
+    const x=L+r.es*scale,wd=r.dur*scale*ease;
+    if(r.fl>0){gx.strokeStyle='#22303F';gx.setLineDash([4,3]);gx.strokeRect(L+r.ef*scale,yb+2,r.fl*scale*ease,bh-4);gx.setLineDash([]);}
+    gx.fillStyle=r.crit?'#E8B931':'#5FD4E8';gx.fillRect(x,yb,Math.max(2,wd),bh);
+    if(alea.id===t.id&&alea.days){gx.fillStyle='#FF5A4E';gx.fillRect(x+(r.dur-alea.days)*scale*ease,yb,alea.days*scale*ease,bh);}
+    gx.fillStyle='#030407';if(wd>34)gx.fillText(r.dur+' j',x+6,yb+bh-3);
+    // liens de dépendance
+    t.p.forEach(pid=>{const pr=res.R[pid],pi=T.findIndex(z=>z.id===pid);const x1=L+pr.ef*scale,y1=top+pi*rowH+rowH/2,x2=x,y2=yb+bh/2;gx.strokeStyle=(pr.crit&&r.crit)?'rgba(232,185,49,.55)':'rgba(110,130,147,.35)';gx.beginPath();gx.moveTo(x1,y1);gx.lineTo(x1+6,y1);gx.lineTo(x1+6,y2);gx.lineTo(x2,y2);gx.stroke();});
+  });
+  const xe=L+res.end*scale*ease;gx.strokeStyle='#FF5A4E';gx.beginPath();gx.moveTo(xe-.5,top-8);gx.lineTo(xe-.5,h-10);gx.stroke();
+  gx.fillStyle='#FF5A4E';gx.fillText('FIN J+'+res.end,Math.min(xe-74,w-90),h-14);
+}
+function loadPreset(k){T=structuredClone(PRESETS[k]);alea={id:'',days:0};document.getElementById('aleaDays').value=0;setTxt('aleaVal','+0 j');update(true);}
+document.getElementById('preset').addEventListener('change',e=>loadPreset(e.target.value));
+startEl.addEventListener('change',()=>update(false));
+document.getElementById('aleaTask').addEventListener('change',e=>{alea.id=e.target.value;update(false);});
+document.getElementById('aleaDays').addEventListener('input',e=>{alea.days=+e.target.value;setTxt('aleaVal','+'+alea.days+' j');if(!alea.id&&T.length){alea.id=T[0].id;document.getElementById('aleaTask').value=alea.id;}update(false);});
+loadPreset('maison');
+
+/* ========= Module 2 : radar avant achat ========= */
+const FAM=['Structure','Toiture','Humidité','Électricité','Plomberie','Énergie'];
+const CHECKS=[
+ {f:0,n:'Fissures en façade ou intérieures'},{f:0,n:'Planchers, linteaux, charpente visible'},
+ {f:1,n:'Tuiles, faîtage, zinguerie'},{f:1,n:'Traces d\'infiltration sous toiture'},
+ {f:2,n:'Salpêtre, remontées capillaires'},{f:2,n:'Moisissures, ventilation'},
+ {f:3,n:'Tableau, différentiel 30 mA, terre'},{f:3,n:'Prises et circuits d\'origine'},
+ {f:4,n:'Canalisations, plomb, fuites'},{f:4,n:'Évacuations, assainissement'},
+ {f:5,n:'Menuiseries, simple vitrage'},{f:5,n:'Chauffage, isolation des combles'}];
+const state=CHECKS.map(()=>0);
+const LABELS=['OK','Doute','Défaut'];
+const ACTIONS=['Faire chiffrer la reprise par un professionnel avant l\'offre','Demander les factures et diagnostics au vendeur','Prévoir une marge travaux dans le plan de financement'];
+function renderChecks(){
+  const box=document.getElementById('checks');
+  box.innerHTML=CHECKS.map((c,i)=>`<div class="chk"><span>${c.n}<br><small style="color:var(--dim)">${FAM[c.f]}</small></span><div class="seg" role="group" aria-label="${c.n}">${LABELS.map((l,v)=>`<button type="button" data-i="${i}" data-v="${v}" class="${state[i]===v?'on':''}" aria-pressed="${state[i]===v}">${l}</button>`).join('')}</div></div>`).join('');
+  box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{state[+b.dataset.i]=+b.dataset.v;renderChecks();drawRadar();}));
+}
+function scores(){return FAM.map((_,f)=>{const ix=CHECKS.map((c,i)=>c.f===f?i:-1).filter(i=>i>=0);return ix.reduce((s,i)=>s+state[i],0)/(ix.length*2);});}
+const rc=document.getElementById('radar'),rx=rc.getContext('2d');
+let radAnim=0,prev=FAM.map(()=>0);
+function drawRadar(){radAnim=performance.now();requestAnimationFrame(radFrame);}
+function radFrame(t){
+  const p=reduce?1:Math.min(1,(t-radAnim)/450),sc=scores(),cur=sc.map((v,i)=>prev[i]+(v-prev[i])*(1-Math.pow(1-p,3)));
+  const w=rc.width,h=rc.height,cx=w/2,cy=h/2+6,R=w*0.34,n=FAM.length;
+  rx.clearRect(0,0,w,h);rx.font='13px JetBrains Mono, monospace';
+  for(let k=1;k<=4;k++){rx.strokeStyle=k===4?'#22303F':'#16202B';rx.beginPath();for(let i=0;i<=n;i++){const a=-Math.PI/2+i*2*Math.PI/n,r=R*k/4;const x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);i?rx.lineTo(x,y):rx.moveTo(x,y);}rx.stroke();}
+  for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;rx.strokeStyle='#16202B';rx.beginPath();rx.moveTo(cx,cy);rx.lineTo(cx+R*Math.cos(a),cy+R*Math.sin(a));rx.stroke();
+    const lx=cx+(R+30)*Math.cos(a),ly=cy+(R+30)*Math.sin(a);rx.fillStyle=sc[i]>=0.5?'#FF5A4E':sc[i]>0?'#E8B931':'#6E8293';rx.textAlign=Math.abs(Math.cos(a))<0.2?'center':(Math.cos(a)>0?'left':'right');rx.fillText(FAM[i],lx,ly+4);}
+  rx.textAlign='left';
+  rx.beginPath();cur.forEach((v,i)=>{const a=-Math.PI/2+i*2*Math.PI/n,r=Math.max(0.04,v)*R;const x=cx+r*Math.cos(a),y=cy+r*Math.sin(a);i?rx.lineTo(x,y):rx.moveTo(x,y);});rx.closePath();
+  rx.fillStyle='rgba(232,185,49,.18)';rx.fill();rx.strokeStyle='#E8B931';rx.lineWidth=2;rx.stroke();rx.lineWidth=1;
+  if(p<1)requestAnimationFrame(radFrame);else{prev=sc;renderVerdict(sc);}
+}
+function renderVerdict(sc){
+  const idx=Math.round(state.reduce((a,b)=>a+b,0)/(CHECKS.length*2)*100);
+  const defauts=CHECKS.filter((c,i)=>state[i]===2),doutes=CHECKS.filter((c,i)=>state[i]===1);
+  const lvl=defauts.length>=3||idx>=45?['Risque élevé','var(--red)']:defauts.length||doutes.length>=3?['À vérifier avant l\'offre','var(--sig)']:['Pas d\'alerte majeure','var(--ok)'];
+  setTxt('t-risk',idx+' / 100');
+  const top=FAM.map((f,i)=>[f,sc[i]]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  document.getElementById('verdict').innerHTML=`<small style="color:var(--dim)">Indice de risque</small><h3 style="color:${lvl[1]}">${idx} / 100 · ${lvl[0]}</h3>
+  <ul>${top.length?top.map(([f])=>`<li><b>${f}</b> · ${defauts.some(c=>FAM[c.f]===f)?ACTIONS[0]:ACTIONS[1]}</li>`).join(''):'<li>Marquez vos constats de visite pour obtenir un tri.</li>'}
+  ${defauts.length?`<li><b>Budget</b> · ${ACTIONS[2]}</li>`:''}</ul>
+  <p class="note">${defauts.length} défaut(s), ${doutes.length} doute(s) sur ${CHECKS.length} points.</p>`;
+}
+renderChecks();renderVerdict(scores());setTxt('t-risk','0 / 100');
+</script>
+</body>
+</html>

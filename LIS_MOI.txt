@@ -1,0 +1,16 @@
+EXTRA Ingénierie · site + appli de gestion (fait par Saïd)
+
+Fichiers à déposer dans le dépôt GitHub « Extra-ing-nieurie- » :
+- index.html           le site vitrine (remplace l'actuel)
+- pilot.html           EXTRA Pilot : clients, devis, factures, livre des recettes, tableau de bord
+- lab.html             EXTRA Lab (style HUD) : séquenceur de chantier avec chemin critique, radar avant achat
+- manifest.webmanifest installation sur téléphone et PC
+- sw.js                fonctionnement hors connexion
+- icon.svg             icône
+
+NE PAS supprimer app.html (l'espace terrain existant) : le site continue d'y renvoyer.
+
+Réglages du site : en bas de index.html, bloc CONFIG (SIRET, adresse, e-mail, ID Formspree, assurance, médiateur).
+Réglages de Pilot : onglet Réglages dans l'appli.
+
+Données de Pilot : enregistrées dans le navigateur de l'appareil. Exporter une sauvegarde chaque semaine.
