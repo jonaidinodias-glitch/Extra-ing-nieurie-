@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EXTRA Ingénierie · Conseil et suivi de travaux · Lens, Pas-de-Calais, Nord</title>
-<meta name="description" content="EXTRA Ingénierie : visite avant achat, analyse de devis, suivi de chantier, AMO et maîtrise d'œuvre d'exécution dans le Pas-de-Calais et le Nord. Indépendant des entreprises, 40 ans d'expérience cumulée.">
+<meta name="description" content="EXTRA Ingénierie : maîtrise d'œuvre, suivi de chantier tous corps d'état, AMO, expertise avant achat, économie de la construction et services aux entreprises du BTP dans le Pas-de-Calais et le Nord. Devis gratuit sous 48 h.">
 <meta name="theme-color" content="#0B1A2A">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfessionalService","name":"EXTRA Ingénierie","description":"Conseil, expertise et suivi de travaux indépendant","telephone":"+33649886105","areaServed":["Lens","Liévin","Béthune","Arras","Douai","Hénin-Beaumont","Bruay-la-Buissière","Lille","Valenciennes"],"address":{"@type":"PostalAddress","addressLocality":"Lens","addressRegion":"Hauts-de-France","addressCountry":"FR"},"priceRange":"€€"}
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"EXTRA Ingénierie","description":"Conseil, expertise et suivi de travaux indépendant","telephone":["+33649886105","+33771589867"],"areaServed":["Lens","Liévin","Béthune","Arras","Douai","Hénin-Beaumont","Bruay-la-Buissière","Lille","Valenciennes"],"address":{"@type":"PostalAddress","addressLocality":"Lens","addressRegion":"Hauts-de-France","addressCountry":"FR"},"makesOffer":"Devis gratuit"}
 </script>
 <style>
 :root{
@@ -94,19 +94,19 @@ section.block{padding:88px 0}
 section.block.alt{background:var(--blanc)}
 .intro{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:end;margin-bottom:44px}
 
-/* Offres : tableau de nomenclature plutôt que cartes */
+/* Offres : nomenclature par pôle */
+.poles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.poles a{border:2px solid var(--ink);border-radius:4px;padding:8px 14px;text-decoration:none;font-weight:620;font-size:.93rem}
+.poles a:hover{background:var(--ink);color:var(--blanc)}
 .offres{border-top:2px solid var(--ink)}
-.offre{display:grid;grid-template-columns:1.1fr 1.6fr .7fr;gap:28px;padding:24px 0;border-bottom:1px solid var(--trait);align-items:start}
-.offre .prix{text-align:right;font-weight:750;font-variation-settings:"wdth" 112;font-size:1.25rem;white-space:nowrap}
-.offre .prix small{display:block;font-weight:500;font-size:.8rem;color:var(--acier);font-variation-settings:"wdth" 90}
-.offre ul{list-style:none;color:#2c3f52;font-size:.97rem}
+.offre{display:grid;grid-template-columns:.8fr 2fr;gap:36px;padding:34px 0;border-bottom:1px solid var(--trait);scroll-margin-top:84px}
+.offre h3{font-size:1.45rem}
+.offre .pour{color:var(--acier);font-size:.92rem;margin-top:8px}
+.offre .lead2{font-size:1.05rem;margin-bottom:14px}
+.offre ul{list-style:none;color:#2c3f52;font-size:.96rem}
+.offre ul.cols{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
 .offre li{padding-left:16px;position:relative;margin:3px 0}
-.offre li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:1px;background:var(--ink)}
-.tabs{display:flex;gap:8px;margin-bottom:26px;flex-wrap:wrap}
-.tabs button{font:inherit;font-weight:650;padding:10px 18px;border:2px solid var(--ink);background:transparent;border-radius:4px;cursor:pointer}
-.tabs button[aria-selected="true"]{background:var(--ink);color:var(--blanc)}
-.panel[hidden]{display:none}
-.note{font-size:.88rem;color:var(--acier);margin-top:18px}
+.offre li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:1px;background:var(--ink)}
 
 /* Méthode : vraie séquence */
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:s;border-top:2px solid var(--ink)}
@@ -140,7 +140,9 @@ details p{margin-top:10px;color:#2c3f52}
 .contact{background:var(--ink);color:var(--blanc)}
 .contact .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:56px}
 .contact .muted{color:#9fb0bf}
-.contact a.tel{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:780;font-variation-settings:"wdth" 118;text-decoration:none;display:inline-block;margin:18px 0 6px;border-bottom:3px solid var(--chantier)}
+.contact a.tel{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:780;font-variation-settings:"wdth" 118;text-decoration:none;display:inline-block;margin:4px 0 6px;border-bottom:3px solid var(--chantier)}
+.tels{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:18px}
+.tels .who{display:block;font-size:.85rem;color:#9fb0bf}
 form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 form .full{grid-column:1/-1}
 label{display:block;font-size:.88rem;margin-bottom:5px;color:#c8d3dc}
@@ -171,8 +173,8 @@ dialog p{font-size:.94rem}
   .hero .wrap,.intro,.zone,.contact .wrap{grid-template-columns:1fr}
   .proofs .wrap{grid-template-columns:1fr}
   .proofs div.p+div.p{padding-left:0;border-left:0;border-top:1px solid var(--trait)}
-  .offre{grid-template-columns:1fr}
-  .offre .prix{text-align:left}
+  .offre{grid-template-columns:1fr;gap:14px}
+  .offre ul.cols{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
   .step+.step{padding-left:0;border-left:0;border-top:1px solid var(--trait);margin-top:18px}
   .engage{grid-template-columns:1fr}
@@ -193,7 +195,7 @@ dialog p{font-size:.94rem}
     </a>
     <button class="burger" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="main" id="nav">
-      <a href="#offres">Missions et tarifs</a>
+      <a href="#offres">Missions</a>
       <a href="#methode">Méthode</a>
       <a href="#zone">Zone</a>
       <a href="#faq">Questions</a>
@@ -212,7 +214,7 @@ dialog p{font-size:.94rem}
       <div class="cote" aria-hidden="true"><i class="ext"></i><i class="line"></i><span>un seul interlocuteur, du premier rendez-vous à la réception</span><i class="line"></i><i class="ext"></i></div>
       <p class="lead">Ingénierie et conseil travaux indépendant dans le Pas-de-Calais et le Nord. Nous ne vendons pas de travaux : nous défendons vos intérêts face aux devis, aux entreprises et aux imprévus.</p>
       <div class="ctas">
-        <a class="btn" href="#contact">Réserver une visite-conseil</a>
+        <a class="btn" href="#contact">Demander un devis gratuit</a>
         <a class="btn ghost" href="#offres">Voir les missions</a>
         <a class="btn ghost" href="lab.html">Tester EXTRA Lab</a>
       </div>
@@ -223,7 +225,7 @@ dialog p{font-size:.94rem}
       <div class="row"><div class="k">Expérience</div><div class="v">40 ans cumulés, logement collectif et réhabilitation</div></div>
       <div class="row"><div class="k">Secteur</div><div class="v">Bassin minier, Pas-de-Calais, Nord</div></div>
       <div class="row"><div class="k">Commission</div><div class="v">Aucune, jamais, d'aucune entreprise</div></div>
-      <div class="row"><div class="k">Premier pas</div><div class="v"><span class="stamp">Visite-conseil 180 €</span></div></div>
+      <div class="row"><div class="k">Premier pas</div><div class="v"><span class="stamp">Devis gratuit sous 48 h</span></div></div>
     </aside>
   </div>
 </section>
@@ -239,43 +241,75 @@ dialog p{font-size:.94rem}
 <section class="block alt" id="offres">
   <div class="wrap">
     <div class="intro">
-      <h2>Ce que nous faisons pour vous</h2>
-      <p class="muted">Des missions courtes pour décider juste, des missions longues pour que le chantier se passe comme prévu. Prix nets, sans frais cachés : TVA non applicable, article 293 B du CGI.</p>
+      <h2>Nos missions, du projet à la réception</h2>
+      <p class="muted">Construction neuve et rénovation, pour les particuliers, les investisseurs, les entreprises et les collectivités. Chaque mission fait l'objet d'un devis gratuit, envoyé sous 48 h ouvrées.</p>
     </div>
-    <div class="tabs" role="tablist">
-      <button role="tab" aria-selected="true" aria-controls="p-part" id="t-part">Particuliers</button>
-      <button role="tab" aria-selected="false" aria-controls="p-pro" id="t-pro">Professionnels et collectivités</button>
-      <button role="tab" aria-selected="false" aria-controls="p-moe" id="t-moe">Maîtrise d'œuvre</button>
+    <nav class="poles" aria-label="Nos pôles">
+      <a href="#moe">Maîtrise d'œuvre</a><a href="#suivi">Suivi de chantier</a><a href="#amo">AMO</a><a href="#expertise">Expertise et achat</a><a href="#eco">Économie de la construction</a><a href="#entreprises">Services aux entreprises</a>
+    </nav>
+    <div class="offres">
+      <article class="offre" id="moe">
+        <div><h3>Maîtrise d'œuvre</h3><p class="pour">Particuliers, investisseurs, bailleurs, collectivités</p></div>
+        <div><p class="lead2">Nous concevons votre projet et dirigeons les travaux jusqu'à la remise des clés, en neuf comme en réhabilitation.</p>
+        <ul class="cols">
+          <li>Relevé et diagnostic de l'existant</li><li>Étude de faisabilité et esquisse</li>
+          <li>Plans 2D et dossiers de déclaration préalable</li><li>Permis de construire, avec architecte partenaire quand la loi l'impose</li>
+          <li>Dossiers ERP : accessibilité, sécurité incendie</li><li>CCTP, DPGF et dossier de consultation des entreprises</li>
+          <li>Consultation, analyse des offres, mise au point des marchés</li><li>Direction de l'exécution des travaux</li>
+          <li>OPC : ordonnancement, pilotage, coordination des lots</li><li>Réunions de chantier et comptes rendus hebdomadaires</li>
+          <li>Contrôle des situations de travaux avant paiement</li><li>Réception, levée des réserves, dossier des ouvrages exécutés</li>
+        </ul></div>
+      </article>
+      <article class="offre" id="suivi">
+        <div><h3>Suivi de chantier tous corps d'état</h3><p class="pour">Particuliers et professionnels</p></div>
+        <div><p class="lead2">Vos entreprises sont choisies ? Nous devenons vos yeux sur le chantier, du gros œuvre aux finitions.</p>
+        <ul class="cols">
+          <li>Visites aux étapes clés ou à fréquence fixe</li><li>Contrôle de l'avancement, de la qualité et des règles de l'art</li>
+          <li>Comptes rendus avec photos datées et géolocalisées</li><li>Vérification des travaux avant chaque paiement</li>
+          <li>Suivi du planning et alerte en cas de retard</li><li>Gestion des écarts et des travaux supplémentaires</li>
+          <li>Coordination entre les corps d'état</li><li>Assistance à la réception et suivi des réserves</li>
+        </ul></div>
+      </article>
+      <article class="offre" id="amo">
+        <div><h3>Assistance à maîtrise d'ouvrage</h3><p class="pour">Propriétaires, investisseurs, bailleurs, syndics, collectivités</p></div>
+        <div><p class="lead2">Nous défendons vos intérêts de maître d'ouvrage, à chaque décision du projet.</p>
+        <ul class="cols">
+          <li>Programmation et définition des besoins</li><li>Budget prévisionnel et plan de financement travaux</li>
+          <li>Choix du maître d'œuvre et des entreprises</li><li>Représentation aux réunions de chantier</li>
+          <li>Pilotage des coûts, des délais et de la qualité</li><li>Accompagnement en cas de sinistre ou de litige</li>
+          <li>Opérations de réhabilitation de logements en site occupé</li><li>Renfort ponctuel de conduite de travaux</li>
+        </ul></div>
+      </article>
+      <article class="offre" id="expertise">
+        <div><h3>Expertise et aide à l'achat</h3><p class="pour">Acheteurs, propriétaires, agences immobilières</p></div>
+        <div><p class="lead2">Avant d'acheter ou de lancer des travaux, vous savez exactement où vous mettez les pieds.</p>
+        <ul class="cols">
+          <li>Visite-conseil sur place</li><li>Visite technique avant achat avec rapport photo</li>
+          <li>Estimation des travaux pour négocier le prix</li><li>Diagnostic de pathologies : fissures, humidité, toiture</li>
+          <li>Analyse et comparaison de devis</li><li>Orientation vers les aides à la rénovation</li>
+          <li>Constat de malfaçons et chronologie des désordres</li><li>Accompagnement des acheteurs pour leurs travaux</li>
+        </ul></div>
+      </article>
+      <article class="offre" id="eco">
+        <div><h3>Économie de la construction</h3><p class="pour">Entreprises, investisseurs, maîtres d'œuvre</p></div>
+        <div><p class="lead2">Des chiffres fiables avant de s'engager : vingt ans de métrés et de chiffrage tous corps d'état.</p>
+        <ul class="cols">
+          <li>Métrés et quantitatifs</li><li>Estimation par lot et par logement</li>
+          <li>DPGF et bordereaux de prix</li><li>Réponse aux appels d'offres pour les entreprises</li>
+          <li>Contrôle des situations et des décomptes</li><li>Bilan de fin d'opération</li>
+        </ul></div>
+      </article>
+      <article class="offre" id="entreprises">
+        <div><h3>Services aux entreprises du BTP</h3><p class="pour">Artisans, PME du bâtiment, agences d'intérim</p></div>
+        <div><p class="lead2">Nous aidons les entreprises du bâtiment à s'organiser, à se faire connaître et à recruter.</p>
+        <ul class="cols">
+          <li>Formation : conduite de travaux, chiffrage, organisation de chantier</li><li>Accompagnement au développement de l'entreprise</li>
+          <li>Création de sites internet</li><li>Gestion et animation des réseaux sociaux</li>
+          <li>Applications sur mesure : suivi de chantier, photos, devis</li><li>Aide au recrutement d'ouvriers qualifiés, pour les entreprises et l'intérim</li>
+        </ul></div>
+      </article>
     </div>
-
-    <div class="panel" id="p-part" role="tabpanel" aria-labelledby="t-part">
-      <div class="offres">
-        <div class="offre"><h3>Visite-conseil</h3><ul><li>1 h 30 sur place avec vous</li><li>Avis technique et pistes de solutions</li><li>Ordre de priorité des travaux</li><li>Déduite si une mission est signée sous 3 mois</li></ul><div class="prix">180 €</div></div>
-        <div class="offre"><h3>Visite avant achat</h3><ul><li>Inspection du bien avant l'offre ou le compromis</li><li>Rapport photo sous 72 h</li><li>Estimation chiffrée des travaux pour négocier le prix</li></ul><div class="prix">390 €<small>maison jusqu'à 150 m²</small></div></div>
-        <div class="offre"><h3>Analyse de devis</h3><ul><li>Jusqu'à 3 devis comparés ligne à ligne</li><li>Oublis, quantités, prix anormaux</li><li>Questions à poser aux entreprises</li></ul><div class="prix">150 €</div></div>
-        <div class="offre"><h3>Suivi de chantier</h3><ul><li>Visites aux étapes clés, compte rendu photo daté</li><li>Contrôle avant chaque paiement</li><li>Gestion des écarts avec les entreprises</li></ul><div class="prix">220 €<small>la visite · forfait 4 visites 790 €</small></div></div>
-        <div class="offre"><h3>Assistance à la réception</h3><ul><li>Présence le jour de la réception</li><li>Liste des réserves rédigée avec vous</li><li>Suivi de la levée des réserves</li></ul><div class="prix">290 €</div></div>
-      </div>
-    </div>
-
-    <div class="panel" id="p-pro" role="tabpanel" aria-labelledby="t-pro" hidden>
-      <div class="offres">
-        <div class="offre"><h3>AMO technique</h3><ul><li>Programmation et faisabilité</li><li>Consultation et analyse des offres</li><li>Suivi coûts, délais, qualité</li></ul><div class="prix">Sur devis<small>forfait ou journée</small></div></div>
-        <div class="offre"><h3>Pilotage et OPC</h3><ul><li>Planning et coordination des lots TCE</li><li>Réunions de chantier et comptes rendus</li><li>Renfort ponctuel de conduite de travaux</li></ul><div class="prix">Sur devis</div></div>
-        <div class="offre"><h3>Sinistres et litiges</h3><ul><li>Constat contradictoire, chronologie, pièces</li><li>Appui technique face à l'assureur ou l'entreprise</li></ul><div class="prix">Sur devis</div></div>
-        <div class="offre"><h3>Métrés et chiffrage</h3><ul><li>Quantitatifs, estimations, DPGF</li><li>Bailleurs, investisseurs, agences</li></ul><div class="prix">Sur devis</div></div>
-      </div>
-    </div>
-
-    <div class="panel" id="p-moe" role="tabpanel" aria-labelledby="t-moe" hidden>
-      <div class="offres">
-        <div class="offre"><h3>Relevés et plans</h3><ul><li>Relevé de l'existant, plans 2D</li><li>Base pour devis et déclarations</li></ul><div class="prix">Sur devis</div></div>
-        <div class="offre"><h3>Déclaration préalable</h3><ul><li>Constitution du dossier</li><li>Dépôt et suivi en mairie</li></ul><div class="prix">Sur devis</div></div>
-        <div class="offre"><h3>Dossiers ERP</h3><ul><li>Accessibilité et sécurité incendie</li><li>Notices et plans</li></ul><div class="prix">Sur devis</div></div>
-        <div class="offre"><h3>CCTP, DCE, exécution</h3><ul><li>Rédaction des pièces écrites</li><li>Direction de l'exécution et réception</li></ul><div class="prix">Sur devis<small>selon montant des travaux</small></div></div>
-      </div>
-    </div>
-    <p class="note">Déplacements inclus dans un rayon de 40 km autour de Lens. Au-delà, indemnité kilométrique indiquée sur le devis avant toute intervention.</p>
+    <div class="ctas" style="margin-top:34px"><a class="btn" href="#contact">Demander un devis gratuit</a></div>
   </div>
 </section>
 
@@ -289,7 +323,7 @@ dialog p{font-size:.94rem}
       <div class="step"><h3>Écoute</h3><p>Un appel pour comprendre votre projet, votre budget et vos délais.</p></div>
       <div class="step"><h3>Visite</h3><p>Sur place, on mesure, on photographie, on sonde. Rien n'est supposé.</p></div>
       <div class="step"><h3>Scénarios</h3><p>Rapport clair avec plusieurs options chiffrées et nos recommandations.</p></div>
-      <div class="step"><h3>Pilotage</h3><p>Choix des entreprises, suivi des travaux, contrôle avant chaque paiement.</p></div>
+      <div class="step"><h3>Pilotage</h3><p>Choix des entreprises, direction des travaux, contrôle avant chaque paiement.</p></div>
       <div class="step"><h3>Réception</h3><p>Réserves écrites, levée suivie, dossier remis : vous avez les clés.</p></div>
     </div>
   </div>
@@ -331,7 +365,7 @@ dialog p{font-size:.94rem}
     <h2>Nos engagements, par écrit</h2>
     <div class="engage">
       <div><h3>Aucune commission</h3><p>Nous ne touchons rien des entreprises que nous recommandons ou contrôlons. Notre avis n'est pas à vendre.</p></div>
-      <div><h3>Un devis avant tout</h3><p>Prix fixé et accepté avant l'intervention. Pas de dépassement sans votre accord écrit.</p></div>
+      <div><h3>Un devis avant tout</h3><p>Devis gratuit, prix fixé et accepté avant l'intervention. Pas de dépassement sans votre accord écrit.</p></div>
       <div><h3>Des preuves, pas des impressions</h3><p>Photos datées et géolocalisées, comptes rendus remis après chaque visite.</p></div>
       <div><h3>Vos données restent à vous</h3><p>Vos plans, devis et photos ne sont jamais revendus ni partagés sans votre accord.</p></div>
     </div>
@@ -346,7 +380,8 @@ dialog p{font-size:.94rem}
     <details><summary>Comment se passe l'analyse de devis ?</summary><p>Vous nous envoyez vos devis. Nous vérifions les quantités, les prestations oubliées et les prix, puis nous vous remettons une synthèse et la liste des questions à poser.</p></details>
     <details><summary>Pouvez-vous m'aider pour les aides à la rénovation ?</summary><p>Nous vous orientons vers les dispositifs adaptés et l'accompagnement officiel France Rénov', et nous vérifions la cohérence technique des travaux proposés.</p></details>
     <details><summary>Ai-je besoin d'une déclaration préalable ?</summary><p>Pour beaucoup de travaux qui modifient l'aspect extérieur (fenêtres, façade, toiture, clôture), oui. Nous vérifions avec vous selon le PLU de votre commune et pouvons monter le dossier.</p></details>
-    <details><summary>Pourquoi vos prix n'ont pas de TVA ?</summary><p>EXTRA relève du régime de la micro-entreprise : TVA non applicable, article 293 B du CGI. Le prix affiché est le prix que vous payez.</p></details>
+    <details><summary>Intervenez-vous en construction neuve ?</summary><p>Oui. Nous intervenons en neuf comme en rénovation : maîtrise d'œuvre, suivi de chantier, assistance à la réception d'une maison neuve.</p></details>
+    <details><summary>Combien coûte une mission ?</summary><p>Chaque projet est différent : nous envoyons un devis gratuit et détaillé sous 48 h ouvrées, après un premier échange. Rien n'est facturé sans votre accord écrit.</p></details>
   </div>
 </section>
 
@@ -354,8 +389,11 @@ dialog p{font-size:.94rem}
   <div class="wrap">
     <div>
       <h2>Parlons de votre projet</h2>
-      <p class="muted">Un appel, un message, et nous vous rappelons sous 48 h ouvrées pour fixer la visite.</p>
-      <a class="tel" href="tel:+33649886105" data-cfg="tel">06 49 88 61 05</a>
+      <p class="muted">Un appel, un message : nous vous rappelons sous 48 h ouvrées et vous recevez un devis gratuit.</p>
+      <div class="tels">
+        <div><span class="who">Saïd</span><a class="tel" href="tel:+33649886105" data-cfg="tel">06 49 88 61 05</a></div>
+        <div><span class="who">Mehdi</span><a class="tel" href="tel:+33771589867" data-cfg="tel">07 71 58 98 67</a></div>
+      </div>
       <p class="muted" id="mailline"></p>
       <p class="muted" style="margin-top:28px">Vous êtes déjà client ? Suivez votre chantier depuis l'<a href="app.html">espace terrain</a>.</p>
     </div>
@@ -366,7 +404,7 @@ dialog p{font-size:.94rem}
       <div><label for="f-ville">Commune du projet</label><input id="f-ville" name="commune" autocomplete="address-level2"></div>
       <div class="full"><label for="f-type">Votre besoin</label>
         <select id="f-type" name="besoin">
-          <option>Visite-conseil</option><option>Visite avant achat</option><option>Analyse de devis</option><option>Suivi de chantier</option><option>Assistance à la réception</option><option>Mission professionnelle (AMO, OPC, MOE)</option><option>Autre</option>
+          <option>Maîtrise d'œuvre</option><option>Suivi de chantier</option><option>Assistance à maîtrise d'ouvrage</option><option>Visite avant achat ou expertise</option><option>Analyse de devis</option><option>Économie de la construction, chiffrage</option><option>Services aux entreprises (formation, digital, recrutement)</option><option>Autre</option>
         </select></div>
       <div class="full"><label for="f-msg">Votre projet en quelques lignes</label><textarea id="f-msg" name="message"></textarea></div>
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-5000px" aria-hidden="true">
@@ -380,16 +418,15 @@ dialog p{font-size:.94rem}
 
 <footer>
   <div class="wrap">
-    <div>© <span id="y"></span> EXTRA Ingénierie · <span data-cfg="titulaire"></span></div>
+    <div>© <span id="y"></span> EXTRA Ingénierie</div>
     <div><a href="#" data-open="legal">Mentions légales et confidentialité</a></div>
-    <div>Site fait par Saïd</div>
   </div>
 </footer>
 
 <dialog id="legal">
   <h2>Mentions légales</h2>
   <h3>Éditeur</h3>
-  <p>EXTRA Ingénierie, nom commercial de <b data-cfg="titulaire"></b>, entrepreneur individuel (EI), micro-entreprise.<br>SIRET : <b data-cfg="siret"></b><br>Adresse : <b data-cfg="adresse"></b><br>Téléphone : 06 49 88 61 05 · E-mail : <b data-cfg="email"></b><br>Directeur de la publication : <b data-cfg="titulaire"></b>.</p>
+  <p>EXTRA Ingénierie, nom commercial de <b data-cfg="titulaire"></b>, entrepreneur individuel (EI), micro-entreprise.<br>SIRET : <b data-cfg="siret"></b><br>Adresse : <b data-cfg="adresse"></b><br>Téléphone : 06 49 88 61 05 ou 07 71 58 98 67 · E-mail : <b data-cfg="email"></b><br>Directeur de la publication : <b data-cfg="titulaire"></b>.</p>
   <h3>TVA</h3><p>TVA non applicable, article 293 B du CGI.</p>
   <h3>Assurance professionnelle</h3><p><b data-cfg="assurance"></b></p>
   <h3>Hébergement</h3><p>GitHub Pages, GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
@@ -445,7 +482,7 @@ form.addEventListener('submit',async e=>{
     const body=[...data].filter(([k])=>k!=='_gotcha').map(([k,v])=>k+' : '+v).join('\n');
     const to=CONFIG.email||'';
     location.href='mailto:'+to+'?subject='+encodeURIComponent('Demande EXTRA · '+form.besoin.value)+'&body='+encodeURIComponent(body);
-    msg.textContent='Votre messagerie s\'ouvre avec la demande prête à envoyer. Vous pouvez aussi appeler le 06 49 88 61 05.';msg.className='formmsg ok';return;
+    msg.textContent='Votre messagerie s\'ouvre avec la demande prête à envoyer. Vous pouvez aussi appeler le 06 49 88 61 05 ou le 07 71 58 98 67.';msg.className='formmsg ok';return;
   }
   const btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Envoi…';
   try{
@@ -453,7 +490,7 @@ form.addEventListener('submit',async e=>{
     if(!r.ok) throw new Error();
     form.reset();msg.textContent='Demande envoyée. Nous vous rappelons sous 48 h ouvrées.';msg.className='formmsg ok';
   }catch(_){
-    msg.textContent='L\'envoi n\'a pas abouti. Appelez-nous au 06 49 88 61 05 ou réessayez dans un instant.';msg.className='formmsg err';
+    msg.textContent='L\'envoi n\'a pas abouti. Appelez-nous au 06 49 88 61 05 ou au 07 71 58 98 67, ou réessayez dans un instant.';msg.className='formmsg err';
   }finally{btn.disabled=false;btn.textContent='Envoyer ma demande';}
 });
 
